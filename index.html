@@ -1,0 +1,1179 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>אהד: סיבוב בר המצווה ביפן, חגי תשרי 2027</title>
+<meta name="description" content="טיול בר המצווה של אהד ביפן בחגי תשרי: טוקיו, הקונה, המאמאטסו, אוסקה וקיוטו, 6–23 באוקטובר 2027.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800&family=Karantina:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --stage: #1D1A6B;
+    --stage-deep: #141152;
+    --magenta: #E8187A;
+    --marquee: #FFC928;
+    --ink: #17153F;
+    --paper: #F5F6FB;
+    --muted: #55536F;
+    --rule: #D9DAEA;
+
+    --music-bg: #FDE3EF;  --music-fg: #A80F57;
+    --stage-bg: #FFF1C2;  --stage-fg: #6E4B00;
+    --games-bg: #D9F3F4;  --games-fg: #0B5F66;
+    --tech-bg: #E7E2FF;   --tech-fg: #4329B8;
+    --parks-bg: #FFE6D6;  --parks-fg: #9A3C08;
+    --nature-bg: #DDF1E4; --nature-fg: #1A6338;
+
+    --display: "Karantina", "Assistant", system-ui, sans-serif;
+    --body: "Assistant", "Segoe UI", "Arial Hebrew", Arial, sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+  body {
+    margin: 0;
+    font-family: var(--body);
+    font-size: 1.125rem;
+    line-height: 1.6;
+    color: var(--ink);
+    background: var(--paper);
+  }
+
+  a { color: var(--stage); text-underline-offset: 3px; }
+  a:hover { color: var(--magenta); }
+  :focus-visible { outline: 3px solid var(--magenta); outline-offset: 3px; border-radius: 4px; }
+
+  bdi { unicode-bidi: isolate; }
+
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 1.5rem; }
+  .measure { max-width: 46rem; }
+
+  /* ---------- Hero: the tour poster ---------- */
+  .hero {
+    background: var(--stage);
+    color: #fff;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero .wrap {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: 2.5rem;
+    align-items: end;
+    padding-top: 3.5rem;
+    padding-bottom: 3.5rem;
+  }
+  .name {
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: clamp(9rem, 26vw, 19rem);
+    line-height: .78;
+    margin: 0;
+    color: var(--marquee);
+    text-shadow: .045em .045em 0 var(--magenta);
+    letter-spacing: .01em;
+  }
+  .tour-title {
+    font-family: var(--display);
+    font-size: clamp(2.2rem, 4.6vw, 3.4rem);
+    line-height: 1;
+    margin: 1.4rem 0 .6rem;
+  }
+  .tour-sub { margin: 0; font-size: 1.15rem; color: #D3DBE8; max-width: 30rem; }
+  .countdown {
+    display: inline-block;
+    margin-top: 1.4rem;
+    padding: .35rem .9rem;
+    border: 2px solid var(--marquee);
+    border-radius: 999px;
+    font-weight: 800;
+    color: var(--marquee);
+  }
+
+  .tour { list-style: none; margin: 0; padding: 0; }
+  .tour li {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+    padding: .7rem 0;
+    border-bottom: 1px solid rgba(255,255,255,.22);
+  }
+  .tour li:first-child { border-top: 1px solid rgba(255,255,255,.22); }
+  .tour .city { font-family: var(--display); font-size: clamp(1.9rem, 3.4vw, 2.5rem); line-height: 1; }
+  .tour .dates { font-weight: 700; color: var(--marquee); white-space: nowrap; }
+
+  /* marquee bulbs: the one moment of motion */
+  .bulbs {
+    height: 18px;
+    background-image: radial-gradient(circle at 9px 9px, var(--marquee) 4px, transparent 5px);
+    background-size: 26px 18px;
+    background-repeat: repeat-x;
+    background-position: center;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .hero .bulbs { animation: lights 1.6s steps(1, end) 1; }
+    .tour li { animation: rowIn .5s ease-out both; }
+    .tour li:nth-child(2) { animation-delay: .12s; }
+    .tour li:nth-child(3) { animation-delay: .24s; }
+    .tour li:nth-child(4) { animation-delay: .36s; }
+    .tour li:nth-child(5) { animation-delay: .48s; }
+  }
+  @keyframes lights { 0% { opacity: .15; } 25% { opacity: .5; } 50% { opacity: .2; } 75% { opacity: .8; } 100% { opacity: 1; } }
+  @keyframes rowIn { from { opacity: 0; transform: translateX(-10px); } to { opacity: 1; transform: none; } }
+
+  /* ---------- Section nav ---------- */
+  .toc {
+    position: sticky; top: 0; z-index: 10;
+    background: var(--stage-deep);
+  }
+  .toc ul {
+    list-style: none; margin: 0 auto; padding: .55rem 1.5rem;
+    max-width: 1040px;
+    display: flex; gap: 1.4rem; overflow-x: auto; white-space: nowrap;
+  }
+  .toc a { color: #fff; text-decoration: none; font-weight: 700; font-size: 1rem; }
+  .toc a:hover { color: var(--marquee); }
+
+  /* ---------- Sections ---------- */
+  section { padding: 3.5rem 0; }
+  section + section { border-top: 1px solid var(--rule); }
+  h2 {
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: clamp(2.6rem, 5vw, 3.6rem);
+    line-height: 1;
+    color: var(--stage);
+    margin: 0 0 .6rem;
+  }
+  .lead { font-size: 1.2rem; color: var(--muted); margin: 0 0 1.6rem; }
+
+  /* ---------- Interest filters ---------- */
+  .filters { display: flex; flex-wrap: wrap; gap: .55rem; margin: 0 0 .6rem; padding: 0; list-style: none; }
+  .filter {
+    font: inherit; font-size: 1rem; font-weight: 700;
+    border: 2px solid transparent;
+    border-radius: 999px;
+    padding: .3rem .95rem;
+    cursor: pointer;
+  }
+  .filter[aria-pressed="true"] { border-color: currentColor; box-shadow: inset 0 0 0 1px currentColor; }
+  .filter.all { background: #fff; color: var(--ink); border-color: var(--rule); }
+  .filter-hint { font-size: .98rem; color: var(--muted); margin: 0 0 2rem; }
+
+  .t-music  { background: var(--music-bg);  color: var(--music-fg); }
+  .t-stage  { background: var(--stage-bg);  color: var(--stage-fg); }
+  .t-games  { background: var(--games-bg);  color: var(--games-fg); }
+  .t-tech   { background: var(--tech-bg);   color: var(--tech-fg); }
+  .t-parks  { background: var(--parks-bg);  color: var(--parks-fg); }
+  .t-nature { background: var(--nature-bg); color: var(--nature-fg); }
+
+  /* ---------- Itinerary ---------- */
+  .leg { margin-top: 2.6rem; }
+  .leg-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: .3rem 1rem; border-bottom: 3px solid var(--stage); padding-bottom: .4rem; }
+  .leg-head h3 { font-family: var(--display); font-size: 2.4rem; line-height: 1; margin: 0; color: var(--magenta); font-weight: 700; }
+  .leg-head .when { font-weight: 800; color: var(--stage); }
+  .leg-lead { color: var(--muted); margin: .7rem 0 0; max-width: 46rem; }
+
+  .days { list-style: none; margin: 0; padding: 0; }
+  .day {
+    display: grid;
+    grid-template-columns: 5.2rem 1fr;
+    gap: 1.25rem;
+    padding: 1.35rem 0;
+    border-bottom: 1px solid var(--rule);
+    transition: opacity .2s ease;
+  }
+  .date { text-align: center; }
+  .date .num { display: block; font-family: var(--display); font-size: 3.7rem; line-height: .8; color: var(--stage); font-weight: 700; }
+  .date .dow { display: block; font-weight: 700; color: var(--muted); font-size: .95rem; margin-top: .3rem; }
+  .day h4 { font-size: 1.3rem; font-weight: 800; margin: 0 0 .5rem; line-height: 1.3; }
+
+  .acts { list-style: none; margin: 0; padding: 0; display: grid; gap: .5rem; max-width: 46rem; }
+  .acts li { transition: opacity .2s ease; }
+  .chip {
+    display: inline-block;
+    font-size: .82rem; font-weight: 800;
+    padding: .05rem .55rem;
+    border-radius: 999px;
+    margin-inline-end: .35rem;
+    vertical-align: .08em;
+    white-space: nowrap;
+  }
+  .ehud {
+    background: #FCF1D4;
+    border-inline-start: 4px solid var(--marquee);
+    border-radius: 6px;
+    padding: .55rem .8rem;
+  }
+  .ehud-tag { display: block; font-size: .85rem; font-weight: 800; color: var(--stage-fg); margin-bottom: .1rem; }
+  /* Tahel's moments: magenta, beside Ehud's marquee yellow */
+  .tahel { background: #FDE8F1; border-inline-start: 4px solid var(--magenta); border-radius: 6px; padding: .55rem .8rem; }
+  .tahel-tag { display: block; font-size: .85rem; font-weight: 800; color: #A80F57; margin-bottom: .1rem; }
+  .split-head { display: block; font-size: .85rem; font-weight: 800; color: var(--muted); margin-bottom: .3rem; }
+  .split-grid { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; }
+  .half { border-radius: 6px; padding: .55rem .8rem; }
+  .ehud-half { background: #FCF1D4; border-inline-start: 4px solid var(--marquee); }
+  .tahel-half { background: #FDE8F1; border-inline-start: 4px solid var(--magenta); }
+  @media (max-width: 640px) { .split-grid { grid-template-columns: 1fr; } }
+  .t-food  { background: #FCE9E9; color: #9B1C1C; }
+  .t-shop  { background: #E6F0FF; color: #1E4FA0; }
+  .t-sport { background: #E5E9F0; color: #334155; }
+  .filter.p-ehud { background: #FCF1D4; color: #6E4B00; border-color: var(--marquee); }
+  .filter.p-tahel { background: #FDE8F1; color: #A80F57; border-color: var(--magenta); }
+  .jury { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0 0 1.1rem; }
+  .jury button { font: inherit; font-size: 1rem; font-weight: 800; padding: .3rem 1rem; border-radius: 999px; border: 1px solid rgba(255,255,255,.4); background: transparent; color: #fff; cursor: pointer; }
+  .jury button[aria-pressed="true"] { background: var(--marquee); border-color: var(--marquee); color: var(--stage); }
+  .night { margin: .7rem 0 0; font-size: .98rem; color: var(--muted); }
+  .night b { color: var(--ink); }
+
+  .filtering .acts li:not(.match) { opacity: .28; }
+  .filtering .day:not(.has-match) { opacity: .4; }
+
+  .note {
+    margin-top: 1.6rem;
+    background: #fff;
+    border: 1px solid var(--rule);
+    border-inline-start: 4px solid var(--magenta);
+    border-radius: 8px;
+    padding: 1rem 1.2rem;
+    max-width: 46rem;
+  }
+  .note h4 { margin: 0 0 .35rem; font-size: 1.15rem; }
+  .note p { margin: 0; }
+
+  /* ---------- Scoreboard ---------- */
+  .scoreboard { background: var(--stage); color: #fff; }
+  .scoreboard h2 { color: var(--marquee); }
+  .scoreboard .lead { color: #D3DBE8; }
+  .board { list-style: none; margin: 0; padding: 0; display: grid; gap: .45rem; max-width: 52rem; }
+  .row {
+    display: grid;
+    grid-template-columns: 4.2rem 1fr auto;
+    align-items: center;
+    gap: 1rem;
+    background: rgba(255,255,255,.07);
+    border-radius: 6px;
+    padding: .45rem .6rem;
+  }
+  .row.scored { background: rgba(255,255,255,.14); }
+  .pts {
+    font-family: var(--display); font-size: 2.3rem; line-height: 1; font-weight: 700;
+    text-align: center;
+    background: var(--marquee); color: var(--stage);
+    border-radius: 4px;
+    padding: .25rem 0 .1rem;
+  }
+  .row:not(.scored) .pts { background: rgba(255,255,255,.12); color: #9DAAC2; }
+  .what b { display: block; font-size: 1.12rem; }
+  .what span { font-size: .95rem; color: #BFC9DA; }
+  .row select {
+    font: inherit; font-size: 1rem; font-weight: 700;
+    background: var(--stage-deep); color: #fff;
+    border: 1px solid rgba(255,255,255,.35); border-radius: 6px;
+    padding: .3rem .5rem;
+  }
+  .remaining { margin: 1.2rem 0 0; color: #D3DBE8; font-size: 1rem; }
+  .remaining b { color: var(--marquee); }
+  .reset {
+    font: inherit; font-size: .95rem; font-weight: 700;
+    background: transparent; color: #fff;
+    border: 1px solid rgba(255,255,255,.4); border-radius: 999px;
+    padding: .2rem .85rem; margin-inline-start: .6rem; cursor: pointer;
+  }
+
+  /* ---------- Project ---------- */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; }
+  .two-col h3 { font-size: 1.25rem; margin: 0 0 .6rem; }
+  .two-col ul, .two-col ol { margin: 0; padding-inline-start: 1.3rem; }
+  .two-col li { margin-bottom: .45rem; }
+  code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .92em; background: #ECE5D6; padding: .05rem .35rem; border-radius: 4px; direction: ltr; unicode-bidi: isolate; }
+
+  /* ---------- Tables, lists ---------- */
+  .table-scroll { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; min-width: 34rem; background: #fff; }
+  th, td { text-align: start; padding: .65rem .8rem; border-bottom: 1px solid var(--rule); vertical-align: top; }
+  thead th { background: var(--stage); color: #fff; font-weight: 800; }
+  td:nth-child(2) { white-space: nowrap; }
+
+  .cost-sum { max-width: 46rem; min-width: 30rem; }
+  .cost-sum td:nth-child(n+2), .cost-sum th:nth-child(n+2) { white-space: nowrap; }
+  .cost-sum tfoot td { font-weight: 800; background: var(--stage-bg); border-top: 2px solid var(--stage); }
+  .cost-detail { margin-top: 1.4rem; max-width: 60rem; }
+  .cost-detail summary { cursor: pointer; font-weight: 800; color: var(--stage); padding: .4rem 0; }
+  .cost-detail table { margin-top: .6rem; }
+  .cost-detail .cat-row th { background: #ECE5D6; color: var(--stage); font-weight: 800; }
+  .cost-notes { margin-top: 2rem; }
+  .todo-group { margin-bottom: 1.6rem; }
+  .todo-group h3 { font-size: 1.2rem; margin: 0 0 .5rem; color: var(--stage); }
+  .todo { list-style: none; margin: 0; padding: 0; display: grid; gap: .35rem; max-width: 46rem; }
+  .todo label { display: grid; grid-template-columns: 1.4rem 1fr; gap: .6rem; align-items: start; cursor: pointer; }
+  .todo input { width: 1.15rem; height: 1.15rem; margin-top: .3rem; accent-color: var(--magenta); }
+  .todo input:checked + span { color: var(--muted); text-decoration: line-through; text-decoration-color: var(--magenta); }
+
+  .facts { margin: 0; max-width: 46rem; }
+  .facts dt { font-weight: 800; margin-top: 1rem; }
+  .facts dd { margin: .15rem 0 0; }
+
+  .questions { margin: 0; padding-inline-start: 1.3rem; max-width: 46rem; }
+  .questions li { margin-bottom: .45rem; }
+
+  .sources { columns: 2; column-gap: 2.5rem; padding-inline-start: 1.2rem; font-size: .98rem; }
+  .sources li { margin-bottom: .35rem; break-inside: avoid; }
+
+  footer { background: var(--stage); color: #D3DBE8; }
+  footer .wrap { padding-top: 1.6rem; padding-bottom: 2rem; }
+  footer p { margin: 0; }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 860px) {
+    .hero .wrap { grid-template-columns: 1fr; gap: 2rem; padding-top: 2.5rem; }
+    .two-col { grid-template-columns: 1fr; gap: 1.6rem; }
+    .sources { columns: 1; }
+  }
+  @media (max-width: 560px) {
+    body { font-size: 1.06rem; }
+    .wrap { padding: 0 1.1rem; }
+    .day { grid-template-columns: 3.6rem 1fr; gap: .9rem; }
+    .date .num { font-size: 3rem; }
+    .row { grid-template-columns: 3.2rem 1fr; }
+    .row select { grid-column: 2; justify-self: start; }
+    .pts { font-size: 1.9rem; }
+    .cost-sum { min-width: 0; font-size: .95rem; }
+    .cost-sum th, .cost-sum td { padding: .5rem .45rem; }
+    .cost-sum th:nth-child(4), .cost-sum td:nth-child(4) { display: none; }
+  }
+
+  /* ---------- Print ---------- */
+  @media print {
+    body { background: #fff; font-size: 11pt; }
+    .toc, .filters, .filter-hint, .row select, .remaining, .bulbs { display: none !important; }
+    .hero, .scoreboard, footer { background: #fff !important; color: var(--ink) !important; }
+    .name { color: var(--stage); text-shadow: none; font-size: 7rem; }
+    .tour-sub, .scoreboard .lead, .what span { color: var(--muted) !important; }
+    .tour li, .tour li:first-child { border-color: var(--rule); }
+    .tour .dates, .scoreboard h2 { color: var(--stage) !important; }
+    .countdown { display: none; }
+    .row { background: #fff !important; border: 1px solid var(--rule); grid-template-columns: 3rem 1fr; }
+    .day, .row, .note, tr { break-inside: avoid; }
+    section { padding: 1.5rem 0; }
+    a { color: inherit; }
+    .cost-detail summary { display: none; }
+  }
+
+  .t-culture { background: #F1E4FB; color: #6A2C91; }
+  .compare { min-width: 40rem; }
+  .compare td:first-child { font-weight: 800; white-space: nowrap; }
+  .compare th:nth-child(2), .compare td:nth-child(2), .compare th:nth-child(3), .compare td:nth-child(3) { width: 40%; }
+  .holiday { margin: -.15rem 0 .55rem; font-size: .95rem; font-weight: 700; color: var(--magenta); }
+  @media (max-width: 560px) {
+    .compare { min-width: 0; }
+    .compare thead { display: none; }
+    .compare tr { display: block; padding: .7rem 0; border-bottom: 1px solid var(--rule); }
+    .compare td { display: block; border: 0; padding: .1rem .6rem; width: auto !important; white-space: normal !important; }
+    .compare td:first-child { font-size: 1.08rem; margin-bottom: .15rem; }
+    .compare td[data-label]::before { content: attr(data-label) ": "; font-weight: 700; color: var(--muted); }
+  }
+
+  /* Japan palette (traditional colour names): ai indigo, shu vermilion, yamabuki gold, kinari washi */
+  :root {
+    --stage: #192C4D;      --stage-deep: #101E37;
+    --magenta: #C0331C;    --marquee: #F2B51C;
+    --ink: #1D2433;        --paper: #F4F0E6;
+    --muted: #5E5A52;      --rule: #DED6C6;
+    --music-bg: #F9E1DA;   --music-fg: #9E2A17;
+    --stage-bg: #ECE2F1;   --stage-fg: #5B2D74;
+    --games-bg: #DCEEF0;   --games-fg: #105E68;
+    --tech-bg: #E0E6F1;    --tech-fg: #233F78;
+    --parks-bg: #FBEFC9;   --parks-fg: #7A5208;
+    --nature-bg: #E3EED9;  --nature-fg: #3A6624;
+  }
+  .t-culture { background: #F5E5D3; color: #7E4518; }
+  .ehud-tag { color: #7A5208; }
+  .cost-sum tfoot td { background: var(--parks-bg); }
+
+  /* the one bold move: a vermilion sun rising behind Ehud's name */
+  .name { color: #F4F0E6; text-shadow: .025em .025em 0 var(--stage-deep); position: relative; isolation: isolate; }
+  .name::before {
+    content: ""; position: absolute; z-index: -1;
+    width: .9em; height: .9em; border-radius: 50%;
+    background: var(--magenta);
+    inset-inline-end: -.12em; top: -.1em;
+  }
+  /* the marquee bulbs become a string of red paper lanterns */
+  .bulbs { background-image: radial-gradient(circle at 9px 9px, var(--magenta) 4.5px, transparent 5.5px); }
+  /* new interest tags */
+  .t-food  { background: #FBE7EE; color: #8E2350; }
+  .t-shop  { background: #ECE8E0; color: #4E4A42; }
+  .t-sport { background: #E3EAF7; color: #1F3F8F; }
+  /* Tahel's moments: beni red, beside Ehud's yamabuki gold */
+  .tahel { background: #FBE6E0; border-inline-start: 4px solid var(--magenta); border-radius: 6px; padding: .55rem .8rem; }
+  .tahel-tag { display: block; font-size: .85rem; font-weight: 800; color: #9E2A17; margin-bottom: .1rem; }
+  .split { list-style: none; }
+  .split-head { display: block; font-size: .85rem; font-weight: 800; color: var(--muted); margin-bottom: .3rem; }
+  .split-grid { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; }
+  .half { border-radius: 6px; padding: .55rem .8rem; }
+  .ehud-half { background: #FCF1D4; border-inline-start: 4px solid var(--marquee); }
+  .tahel-half { background: #FBE6E0; border-inline-start: 4px solid var(--magenta); }
+  @media (max-width: 640px) { .split-grid { grid-template-columns: 1fr; } }
+  .filter.p-ehud { background: #FCF1D4; color: #7A5208; border-color: var(--marquee); }
+  .filter.p-tahel { background: #FBE6E0; color: #9E2A17; border-color: var(--magenta); }
+  .jury { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0 0 1.1rem; }
+  .jury button { font: inherit; font-size: 1rem; font-weight: 800; padding: .3rem 1rem; border-radius: 999px; border: 1px solid rgba(255,255,255,.4); background: transparent; color: #fff; cursor: pointer; }
+  .jury button[aria-pressed="true"] { background: var(--marquee); border-color: var(--marquee); color: var(--stage); }
+  @media print {
+    .name { color: var(--stage) !important; text-shadow: none; }
+    .name::before { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <h1 class="name">אהד</h1>
+      <p class="tour-title">סיבוב בר המצווה ביפן</p>
+      <p class="tour-sub">בחגי תשרי, 16 לילות ביפן, אהד, תהל וההורים. נינטנדו, יאמאהה וטקרזוקה לאהד, סושי, שופינג וכדורסל לתהל, וקריוקי, האלווין בפארקים ופסטיבל העידנים לכולם.</p>
+      <p class="countdown" id="countdown">המראה ב-6 באוקטובר 2027</p>
+    </div>
+    <ol class="tour" aria-label="תחנות הטיול">
+      <li><span class="city">טוקיו</span><span class="dates">7–12 באוקטובר</span></li>
+      <li><span class="city">הקונה והמאמאטסו</span><span class="dates">13–15 באוקטובר</span></li>
+      <li><span class="city">אוסקה</span><span class="dates">15–19 באוקטובר</span></li>
+      <li><span class="city">קיוטו ונארה</span><span class="dates">19–22 באוקטובר</span></li>
+      <li><span class="city">חזרה לטוקיו</span><span class="dates">22–23 באוקטובר</span></li>
+    </ol>
+  </div>
+  <div class="bulbs" aria-hidden="true"></div>
+</header>
+
+<nav class="toc" aria-label="ניווט בעמוד">
+  <ul>
+    <li><a href="#route">המסלול</a></li>
+    <li><a href="#score">לוח הניקוד</a></li>
+    <li><a href="#stay">לינה</a></li>
+    <li><a href="#cost">עלויות</a></li>
+    <li><a href="#book">מה להזמין</a></li>
+    <li><a href="#know">חשוב לדעת</a></li>
+    <li><a href="#open">שאלות פתוחות</a></li>
+    <li><a href="index.html">התכנית בארה"ב</a></li>
+  </ul>
+</nav>
+
+<main>
+
+<!-- ================= ITINERARY ================= -->
+<section id="route">
+  <div class="wrap">
+    <h2>המסלול, יום אחר יום</h2>
+    <p class="lead measure">יוצאים ביום רביעי, 6 באוקטובר, אחרי ראש השנה, ונוחתים בטוקיו למחרת. חוזרים בשבת, 23 באוקטובר, ביום שמחת תורה, או ביום ראשון אם אין טיסה בשבת. יום כיפור וחג הסוכות עוברים ביפן, והחגים מסומנים ליד כל יום. הימים יזוזו לפי הטיסות שתמצאו. הרגעים של אהד מסומנים בצהוב ושל תהל באדום. בחלק מהימים מתפצלים: אהד עם אחד ההורים, ותהל עם ההורה השני.</p>
+
+    <ul class="filters" aria-label="סינון לפי תחום עניין">
+      <li><button type="button" class="filter all" data-filter="all" aria-pressed="true">הכול</button></li>
+      <li><button type="button" class="filter t-music" data-filter="music" aria-pressed="false">מוזיקה</button></li>
+      <li><button type="button" class="filter t-stage" data-filter="stage" aria-pressed="false">במה ומשחק</button></li>
+      <li><button type="button" class="filter t-games" data-filter="games" aria-pressed="false">גיימינג</button></li>
+      <li><button type="button" class="filter t-tech" data-filter="tech" aria-pressed="false">טכנולוגיה ויזמות</button></li>
+      <li><button type="button" class="filter t-parks" data-filter="parks" aria-pressed="false">פארקי שעשועים</button></li>
+      <li><button type="button" class="filter t-nature" data-filter="nature" aria-pressed="false">טבע וחופים</button></li>
+      <li><button type="button" class="filter t-culture" data-filter="culture" aria-pressed="false">תרבות יפנית</button></li>
+      <li><button type="button" class="filter t-food" data-filter="food" aria-pressed="false">אוכל ומסעדות</button></li>
+      <li><button type="button" class="filter t-shop" data-filter="shopping" aria-pressed="false">שופינג</button></li>
+      <li><button type="button" class="filter t-sport" data-filter="sports" aria-pressed="false">ספורט</button></li>
+      <li><button type="button" class="filter p-ehud" data-filter="ehud" aria-pressed="false">הרגעים של אהד</button></li>
+      <li><button type="button" class="filter p-tahel" data-filter="tahel" aria-pressed="false">הרגעים של תהל</button></li>
+    </ul>
+    <p class="filter-hint">בחירה בתחום מדגישה את הפעילויות שלו ומעמעמת את השאר.</p>
+
+    <div id="itinerary">
+    <div class="leg">
+      <div class="leg-head"><h3>טוקיו</h3><span class="when">7–12 באוקטובר</span></div>
+      <p class="leg-lead">שישה ימים בעיר: דיסני-סי בעונת ההאלווין, שוק הדגים, נינטנדו ושופינג בשיבויה ובהרג'וקו, משחקים וכדורסל באודאיבה, יום בחוף, ויום של במה, מוזיקה וסושי בגינזה.</p>
+      <ol class="days">
+        <li class="day">
+          <div class="date"><span class="num">7</span><span class="dow">יום ה'</span></div>
+          <div>
+            <h4>נחיתה בטוקיו</h4>
+            <ul class="acts">
+              <li>נחיתה בנריטה ורכבת <bdi>Skyliner</bdi> או <bdi>N'EX</bdi> לעיר, כשעה.</li>
+              <li>ערב קליל בין השלטים המוארים של שינג'וקו.</li>
+            </ul>
+            <p class="night">לינה: <b>שינג'וקו</b></p>
+          </div>
+        </li>
+        <li class="day">
+          <div class="date"><span class="num">8</span><span class="dow">יום ו'</span></div>
+          <div>
+            <h4>דיסני-סי בהאלווין</h4>
+            <ul class="acts">
+              <li data-tags="parks ehud" class="ehud"><span class="ehud-tag">הרגע של אהד</span><span class="chip t-parks">פארקי שעשועים</span>הפארק של דיסני שקיים רק ביפן, כולל אזור <bdi>Fantasy Springs</bdi> עם פרוזן, פיטר פן ורפונזל. באוקטובר הפארק מקושט להאלווין, ומיקי וחבריו מופיעים על סירות במפרץ. אהד ותהל נכנסים בכרטיס נוער.</li>
+              <li>יום שישי, לפני סוף שבוע ארוך ביפן, עמוס פחות מסוף השבוע עצמו.</li>
+            </ul>
+            <p class="night">לינה: <b>שינג'וקו</b></p>
+          </div>
+        </li>
+        <li class="day">
+          <div class="date"><span class="num">9</span><span class="dow">שבת</span></div>
+          <div>
+            <h4>שוק הדגים, שיבויה והרג'וקו</h4>
+            <ul class="acts">
+              <li data-tags="food tahel" class="tahel"><span class="tahel-tag">הרגע של תהל</span><span class="chip t-food">אוכל ומסעדות</span>עם שחר, תהל ואחד ההורים בשוק הדגים טויוסו: מכירת הטונה הפומבית מתחילה בסביבות 5:00 ואפשר לצפות בה מחלונות הקומה השנייה בלי הזמנה. אחריה ארוחת בוקר של סושי טרי בשוק.</li>
+              <li class="split" data-tags="games shopping ehud tahel"><span class="split-head">מתפצלים</span><div class="split-grid"><div class="half ehud-half"><span class="ehud-tag">אהד ואחד ההורים</span><span class="chip t-games">גיימינג</span><bdi>Nintendo Tokyo</bdi> ו-<bdi>Pokémon Center</bdi> בקניון <bdi>Shibuya Parco</bdi>.</div><div class="half tahel-half"><span class="tahel-tag">תהל וההורה השני</span><span class="chip t-shop">שופינג</span>שופינג ברחוב טאקשיטה בהרג'וקו, בשדרת אומוטסנדו ובקניון <bdi>Shibuya 109</bdi>.</div></div></li>
+              <li data-tags="music"><span class="chip t-music">מוזיקה</span><bdi>Tower Records</bdi> בשיבויה: חנות מוזיקה ענקית על כמה קומות, עם ג'יי-פופ, קיי-פופ ומדור גדול של מוזיקה מערבית.</li>
+              <li data-tags="music ehud" class="ehud"><span class="ehud-tag">הרגע של אהד</span><span class="chip t-music">מוזיקה</span>בערב חדר קריוקי פרטי, בארץ שהמציאה את הקריוקי, עם פלייליסט של אירוויזיון לאהד ושל <bdi>The Weeknd</bdi> לתהל.</li>
+            </ul>
+            <p class="night">לינה: <b>שינג'וקו</b></p>
+          </div>
+        </li>
+        <li class="day">
+          <div class="date"><span class="num">10</span><span class="dow">יום א'</span></div>
+          <div>
+            <h4>קמקורה ואנושימה</h4>
+            <p class="holiday">ערב יום כיפור</p>
+            <ul class="acts">
+              <li data-tags="nature culture"><span class="chip t-nature">טבע וחופים</span>יום טיול לחוף, כשעה מטוקיו: הבודהה הגדול של קמקורה, ואחר הצהריים אי אנושימה.</li>
+              <li>מי שרוצה לשמוע כל נדרי יכול להירשם מראש לתפילה בבית חב"ד בטוקיו.</li>
+            </ul>
+            <p class="night">לינה: <b>שינג'וקו</b></p>
+          </div>
+        </li>
+        <li class="day">
+          <div class="date"><span class="num">11</span><span class="dow">יום ב'</span></div>
+          <div>
+            <h4>משחקים, רובוטים וכדורסל</h4>
+            <p class="holiday">יום כיפור</p>
+            <ul class="acts">
+              <li data-tags="games tech ehud" class="ehud"><span class="ehud-tag">הרגע של אהד</span><span class="chip t-games">גיימינג</span>אקיהברה: משחקי רטרו, ארקיידים, פלייסטיישן ונינטנדו, וחנויות של רכיבי אלקטרוניקה למי שאוהב לבנות דברים.</li>
+              <li class="split" data-tags="tech sports games ehud tahel"><span class="split-head">מתפצלים</span><div class="split-grid"><div class="half ehud-half"><span class="ehud-tag">אהד ואחד ההורים</span><span class="chip t-tech">טכנולוגיה ויזמות</span>מוזיאון המדע מיראיקן באודאיבה, עם רובוטים וטכנולוגיות של העתיד.</div><div class="half tahel-half"><span class="tahel-tag">תהל וההורה השני</span><span class="chip t-sport">ספורט</span><bdi>Round1 Stadium</bdi> בקניון דייברסיטי באודאיבה: קומה שלמה של ספורט ומשחקים בתשלום לפי זמן, כולל מגרשי כדורסל שלוש על שלוש וארקייד.</div></div></li>
+              <li class="split" data-tags="tech sports ehud tahel"><span class="split-head">מתפצלים</span><div class="split-grid"><div class="half ehud-half"><span class="ehud-tag">אהד ואחד ההורים</span><span class="chip t-tech">טכנולוגיה ויזמות</span>בערב <bdi>teamLab Planets</bdi>: אמנות דיגיטלית שהולכים בתוכה יחפים, חלקה בתוך מים.</div><div class="half tahel-half"><span class="tahel-tag">תהל וההורה השני</span><span class="chip t-sport">ספורט</span>בערב משחק כדורסל של הליגה היפנית בטויוטה ארנה טוקיו, האולם החדש באודאיבה, אם אלברק טוקיו או סאנרוקרס שיבויה משחקות בבית. זה יום חג ביפן, יום הספורט, ובחגים יש בדרך כלל משחקים.</div></div></li>
+            </ul>
+            <p class="night">לינה: <b>שינג'וקו</b></p>
+          </div>
+        </li>
+        <li class="day">
+          <div class="date"><span class="num">12</span><span class="dow">יום ג'</span></div>
+          <div>
+            <h4>במה, מוזיקה וסושי</h4>
+            <ul class="acts">
+              <li data-tags="culture"><span class="chip t-culture">תרבות יפנית</span>בוקר באסקוסה, סביב מקדש סנסו-ג'י.</li>
+              <li class="split" data-tags="music shopping ehud tahel"><span class="split-head">מתפצלים</span><div class="split-grid"><div class="half ehud-half"><span class="ehud-tag">אהד ואחד ההורים</span><span class="chip t-music">מוזיקה</span>בחנות הגדולה של יאמאהה בגינזה, אהד יכול לראות ולנסות קלידים וסינתיסייזרים.</div><div class="half tahel-half"><span class="tahel-tag">תהל וההורה השני</span><span class="chip t-shop">שופינג</span>שופינג בגינזה, באותו רובע: חנות הדגל של יוניקלו והקניון <bdi>Ginza Six</bdi>.</div></div></li>
+              <li class="split" data-tags="stage culture food ehud tahel"><span class="split-head">מתפצלים</span><div class="split-grid"><div class="half ehud-half"><span class="ehud-tag">אהד ואחד ההורים</span><span class="chip t-stage">במה ומשחק</span>בערב מערכה אחת של קאבוקי בתיאטרון קאבוקי-זה, או מופע של להקת טקרזוקה בתיאטרון שלה בטוקיו, לפי מה שעולה באותו שבוע.</div><div class="half tahel-half"><span class="tahel-tag">תהל וההורה השני</span><span class="chip t-food">אוכל ומסעדות</span>בערב ארוחת אומקאסה בדלפק סושי בגינזה: השף מגיש פיסה אחר פיסה, לפי מה שהגיע הבוקר מהשוק.</div></div></li>
+            </ul>
+            <p class="night">לינה: <b>שינג'וקו</b></p>
+          </div>
+        </li>
+      </ol>
+    </div>
+    <div class="leg">
+      <div class="leg-head"><h3>הקונה והמאמאטסו</h3><span class="when">13–15 באוקטובר</span></div>
+      <p class="leg-lead">יום של הרים ומעיינות חמים, ואז עצירה בהמאמאטסו, עיר המוזיקה של יפן, שבה נמצאות יאמאהה, קוואי ורולנד.</p>
+      <ol class="days">
+        <li class="day">
+          <div class="date"><span class="num">13</span><span class="dow">יום ד'</span></div>
+          <div>
+            <h4>הקונה</h4>
+            <ul class="acts">
+              <li>רכבת <bdi>Romancecar</bdi> משינג'וקו להקונה, כשעה וחצי. המזוודות הגדולות נשלחות ישר לאוסקה, וממשיכים עם תיק קטן.</li>
+              <li data-tags="nature"><span class="chip t-nature">טבע וחופים</span>לולאת הקונה: רכבל מעל עמק הגופרית אוואקודני, ספינה באגם אשי, ונוף להר פוג'י אם השמיים בהירים.</li>
+              <li data-tags="culture food ehud" class="ehud"><span class="ehud-tag">הרגע של אהד</span>בערב ריוקאן עם מעיין חם פרטי וארוחת קאייסקי. זה ערב החגיגה לבר המצווה, ובאמצע השבוע הוא גם זול יותר.</li>
+            </ul>
+            <p class="night">לינה: <b>הקונה</b></p>
+          </div>
+        </li>
+        <li class="day">
+          <div class="date"><span class="num">14</span><span class="dow">יום ה'</span></div>
+          <div>
+            <h4>עיר המוזיקה</h4>
+            <ul class="acts">
+              <li>שינקנסן מאודווארה להמאמאטסו, כשעה.</li>
+              <li data-tags="music ehud" class="ehud"><span class="ehud-tag">הרגע של אהד</span><span class="chip t-music">מוזיקה</span>מוזיאון כלי הנגינה של המאמאטסו: יותר מ-1,300 כלים מכל העולם, כולל כלים יפניים מסורתיים.</li>
+              <li data-tags="food culture"><span class="chip t-food">אוכל ומסעדות</span>בערב צלופח צלוי, המאכל שהעיר מפורסמת בו.</li>
+            </ul>
+            <p class="night">לינה: <b>המאמאטסו</b></p>
+          </div>
+        </li>
+        <li class="day">
+          <div class="date"><span class="num">15</span><span class="dow">יום ו'</span></div>
+          <div>
+            <h4>יאמאהה, ואז אוסקה</h4>
+            <p class="holiday">ערב סוכות</p>
+            <ul class="acts">
+              <li data-tags="music tech ehud" class="ehud"><span class="ehud-tag">הרגע של אהד</span><span class="chip t-music">מוזיקה</span>בבוקר <bdi>Innovation Road</bdi>, המוזיאון של יאמאהה: ההיסטוריה של החברה, ועמדות שבהן אפשר לנגן על פסנתרים וסינתיסייזרים. הכניסה חינם, רק בהזמנה מראש.</li>
+              <li data-tags="food tahel" class="tahel"><span class="tahel-tag">הרגע של תהל</span><span class="chip t-food">אוכל ומסעדות</span>שינקנסן לאוסקה, כשעה וחצי. בערב דוטונבורי, רחוב האורות והאוכל: טאקויאקי, אוקונומיאקי וקושיקאטסו.</li>
+            </ul>
+            <p class="night">לינה: <b>אוסקה</b></p>
+          </div>
+        </li>
+      </ol>
+    </div>
+    <div class="leg">
+      <div class="leg-head"><h3>אוסקה</h3><span class="when">16–18 באוקטובר</span></div>
+      <p class="leg-lead">מחזמר טקרזוקה לאהד ושופינג לתהל, יום של אוכל ומשחקים בעיר, ויום ביוניברסל בעונת ההאלווין.</p>
+      <ol class="days">
+        <li class="day">
+          <div class="date"><span class="num">16</span><span class="dow">שבת</span></div>
+          <div>
+            <h4>טקרזוקה ושינסאיבאשי</h4>
+            <p class="holiday">סוכות</p>
+            <ul class="acts">
+              <li class="split" data-tags="stage music shopping ehud tahel"><span class="split-head">מתפצלים</span><div class="split-grid"><div class="half ehud-half"><span class="ehud-tag">אהד ואחד ההורים</span><span class="chip t-stage">במה ומשחק</span>מופע בתיאטרון הגדול של להקת טקרזוקה: מחזמר ראווה שכל השחקניות בו נשים, מסורת שהתחילה ב-1913. באותה עיר גם מוזיאון המנגה של אוסמו טזוקה, יוצר אסטרו בוי.</div><div class="half tahel-half"><span class="tahel-tag">תהל וההורה השני</span><span class="chip t-shop">שופינג</span>שופינג באוסקה: רחוב הקניות המקורה שינסאיבאשי-סוג'י, ואמריקה-מורה, הרובע של אופנת רחוב ווינטג'.</div></div></li>
+            </ul>
+            <p class="night">לינה: <b>אוסקה</b></p>
+          </div>
+        </li>
+        <li class="day">
+          <div class="date"><span class="num">17</span><span class="dow">יום א'</span></div>
+          <div>
+            <h4>אוכל ומשחקים</h4>
+            <ul class="acts">
+              <li data-tags="food tahel" class="tahel"><span class="tahel-tag">הרגע של תהל</span><span class="chip t-food">אוכל ומסעדות</span>בבוקר שוק קורומון, שנקרא המטבח של אוסקה: סושי, צדפות צלויות ופירות ים בדוכנים.</li>
+              <li data-tags="games"><span class="chip t-games">גיימינג</span>דן דן טאון, רובע האלקטרוניקה, המשחקים והרטרו של אוסקה.</li>
+              <li data-tags="games culture"><span class="chip t-games">גיימינג</span>חנות נינטנדו של אוסקה בכלבו דאימרו באומדה, ואחר הצהריים טירת אוסקה.</li>
+            </ul>
+            <p class="night">לינה: <b>אוסקה</b></p>
+          </div>
+        </li>
+        <li class="day">
+          <div class="date"><span class="num">18</span><span class="dow">יום ב'</span></div>
+          <div>
+            <h4>יוניברסל סטודיוס יפן</h4>
+            <ul class="acts">
+              <li data-tags="games parks ehud" class="ehud"><span class="ehud-tag">הרגע של אהד</span><span class="chip t-games">גיימינג</span><bdi>Super Nintendo World</bdi>, כולל אזור דונקי קונג. הכניסה לאזור מחייבת כרטיס לשעה קבועה, ולכן עדיף <bdi>Express Pass</bdi> שכולל אותו.</li>
+              <li data-tags="parks"><span class="chip t-parks">פארקי שעשועים</span>באוקטובר הפארק בעונת ההאלווין, ובערב זומבים יוצאים לרחובות. זה מפחיד באמת, אז כדאי להחליט מראש אם נשארים לערב.</li>
+            </ul>
+            <p class="night">לינה: <b>אוסקה</b></p>
+          </div>
+        </li>
+      </ol>
+    </div>
+    <div class="leg">
+      <div class="leg-head"><h3>קיוטו, ובחזרה לטוקיו</h3><span class="when">19–23 באוקטובר</span></div>
+      <p class="leg-lead">שלושה ימים בקיוטו עם מוזיאון נינטנדו, שוק נישיקי והצבאים של נארה, פסטיבל העידנים ביום האחרון, ואז טוקיו והטיסה הביתה.</p>
+      <ol class="days">
+        <li class="day">
+          <div class="date"><span class="num">19</span><span class="dow">יום ג'</span></div>
+          <div>
+            <h4>שערים אדומים ושוק נישיקי</h4>
+            <ul class="acts">
+              <li data-tags="culture"><span class="chip t-culture">תרבות יפנית</span>רכבת לקיוטו, כחצי שעה. בדרך פושימי אינארי, השביל של אלפי השערים האדומים, ואחר כך מקדש קיומיזו.</li>
+              <li data-tags="food shopping tahel" class="tahel"><span class="tahel-tag">הרגע של תהל</span><span class="chip t-food">אוכל ומסעדות</span>אחר הצהריים שוק נישיקי, המטבח של קיוטו, ורחובות הקניות של שיג'ו-קאוואראמאצ'י. בערב הליכה בסמטאות רובע גיון.</li>
+            </ul>
+            <p class="night">לינה: <b>קיוטו</b></p>
+          </div>
+        </li>
+        <li class="day">
+          <div class="date"><span class="num">20</span><span class="dow">יום ד'</span></div>
+          <div>
+            <h4>מוזיאון נינטנדו</h4>
+            <ul class="acts">
+              <li data-tags="games ehud" class="ehud"><span class="ehud-tag">הרגע של אהד</span><span class="chip t-games">גיימינג</span>מוזיאון נינטנדו באוג'י, במפעל הישן של החברה: ההיסטוריה של נינטנדו ומוצגים שמשחקים בהם. הכרטיסים נמכרים בהגרלה.</li>
+              <li data-tags="culture"><span class="chip t-culture">תרבות יפנית</span>אחר כך מקדש ביודו-אין ותה מאצ'ה בעיירה אוג'י.</li>
+            </ul>
+            <p class="night">לינה: <b>קיוטו</b></p>
+          </div>
+        </li>
+        <li class="day">
+          <div class="date"><span class="num">21</span><span class="dow">יום ה'</span></div>
+          <div>
+            <h4>נארה</h4>
+            <ul class="acts">
+              <li data-tags="nature culture"><span class="chip t-nature">טבע וחופים</span>יום בנארה, כ-45 דקות מקיוטו: מאות צבאים שמסתובבים חופשי, ובודהה הענק במקדש טודאי-ג'י.</li>
+            </ul>
+            <p class="night">לינה: <b>קיוטו</b></p>
+          </div>
+        </li>
+        <li class="day">
+          <div class="date"><span class="num">22</span><span class="dow">יום ו'</span></div>
+          <div>
+            <h4>פסטיבל העידנים, ואז טוקיו</h4>
+            <p class="holiday">ערב שמחת תורה</p>
+            <ul class="acts">
+              <li data-tags="culture stage ehud" class="ehud"><span class="ehud-tag">הרגע של אהד</span><span class="chip t-culture">תרבות יפנית</span>בצהריים פסטיבל העידנים: תהלוכה של כ-2,000 איש בתלבושות מכל תקופות ההיסטוריה של יפן, מארמון הקיסר למקדש הייאן. המזוודות נשלחות מהבוקר ישר לנריטה.</li>
+              <li data-tags="food tahel" class="tahel"><span class="tahel-tag">הרגע של תהל</span><span class="chip t-food">אוכל ומסעדות</span>אחר הצהריים שינקנסן לטוקיו, כשעתיים וחצי. ארוחת פרידה במסעדת סושי על מסוע.</li>
+            </ul>
+            <p class="night">לינה: <b>טוקיו, ליד הרכבת לנריטה</b></p>
+          </div>
+        </li>
+        <li class="day">
+          <div class="date"><span class="num">23</span><span class="dow">שבת</span></div>
+          <div>
+            <h4>טיסה הביתה</h4>
+            <p class="holiday">שמחת תורה</p>
+            <ul class="acts">
+              <li>רכבת לנריטה וטיסה ישירה לתל אביב, כ-13 שעות. אם אין טיסה בשבת, נשארים עוד לילה בטוקיו וטסים ב-24 באוקטובר.</li>
+            </ul>
+          </div>
+        </li>
+      </ol>
+    </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SCOREBOARD ================= -->
+<section id="score" class="scoreboard">
+  <div class="wrap">
+    <h2>לוח הניקוד של אהד ותהל</h2>
+    <p class="lead measure">כמו באירוויזיון, עם שני חברי שופטים: אחרי כל חוויה אהד ותהל נותנים לה נקודות, ו-12 נקודות הולכות לחוויה הכי טובה. לכל אחד לוח משלו. כל ניקוד אפשר לתת פעם אחת, ובחירה בניקוד שכבר ניתן מעבירה אותו. הלוחות נשמרים בדפדפן הזה.</p>
+    <div class="jury" role="group" aria-label="מי מצביע"><button type="button" data-jury="ehud" aria-pressed="true">אהד מצביע</button><button type="button" data-jury="tahel" aria-pressed="false">תהל מצביעה</button></div>
+    <ol class="board" id="board" aria-live="polite"></ol>
+    <p class="remaining" id="remaining"></p>
+  </div>
+</section>
+
+<!-- ================= LODGING ================= -->
+<section id="stay">
+  <div class="wrap">
+    <h2>לינה</h2>
+    <p class="lead measure">שישה מקומות לינה ל-16 לילות. בקיוטו כדאי להזמין ראשון: אוקטובר הוא מהחודשים העמוסים ביותר במלונות העיר. החדרים ביפן קטנים, ולארבעה צריך חדר משפחתי, דירת מלון או שני חדרים צמודים. כדאי לוודא שהחדר באמת מיועד לארבעה, ולא לשלושה עם מיטה נוספת.</p>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>תחנה</th><th>לילות</th><th>איפה לישון</th></tr></thead>
+        <tbody>
+          <tr><td>טוקיו</td><td>6, מ-7 באוקטובר</td><td>שינג'וקו או שיבויה, ליד קו הרכבת ימנוטה, שמקיף את מרכז העיר</td></tr>
+          <tr><td>הקונה</td><td>1, ב-13 באוקטובר</td><td>ריוקאן עם מעיין חם פרטי וארוחות, בגורה או בהקונה-יומוטו</td></tr>
+          <tr><td>המאמאטסו</td><td>1, ב-14 באוקטובר</td><td>ליד התחנה, בהליכה ממוזיאון כלי הנגינה</td></tr>
+          <tr><td>אוסקה</td><td>4, מ-15 באוקטובר</td><td>אומדה, שממנה יוצאת הרכבת לטקרזוקה, או נמבה</td></tr>
+          <tr><td>קיוטו</td><td>3, מ-19 באוקטובר</td><td>ליד תחנת קיוטו, נוח לרכבות לאוג'י, לנארה ולשינקנסן</td></tr>
+          <tr><td>טוקיו</td><td>1, ב-22 באוקטובר</td><td>ליד תחנת אואנו או ניפורי, שמהן יוצאת הרכבת לנריטה</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ================= COSTS ================= -->
+<section id="cost">
+  <div class="wrap">
+    <h2>כמה זה עולה</h2>
+    <p class="lead measure">הערכה: 16,300–24,900 דולר לכל הטיול, כלומר בערך 54–82 אלף ש"ח לארבעתכם. הטיסות הן כ-41% מהסכום, כי בחגי תשרי הן יקרות במיוחד.</p>
+    <div class="table-scroll">
+      <table class="cost-sum">
+        <thead><tr><th>תחום</th><th>דולר</th><th>ש"ח</th><th>חלק מהתקציב</th></tr></thead>
+        <tbody>
+          <tr><td>טיסות</td><td>6,800–10,000</td><td>22,400–33,000</td><td>41%</td></tr>
+          <tr><td>לינה</td><td>4,150–6,910</td><td>13,700–22,800</td><td>27%</td></tr>
+          <tr><td>תחבורה ביפן</td><td>1,440–1,620</td><td>4,800–5,400</td><td>7%</td></tr>
+          <tr><td>כרטיסים ואטרקציות</td><td>960–1,440</td><td>3,200–4,700</td><td>6%</td></tr>
+          <tr><td>החוויות של אהד</td><td>150–260</td><td>500–900</td><td>1%</td></tr>
+          <tr><td>החוויות של תהל</td><td>310–600</td><td>1,000–2,000</td><td>2%</td></tr>
+          <tr><td>אוכל</td><td>2,120–3,400</td><td>7,000–11,200</td><td>13%</td></tr>
+          <tr><td>לפני הטיסה</td><td>330–650</td><td>1,100–2,100</td><td>2%</td></tr>
+        </tbody>
+        <tfoot><tr><td>סך הכול</td><td>16,300–24,900</td><td>53,700–82,100</td><td>100%</td></tr></tfoot>
+      </table>
+    </div>
+    <details class="cost-detail">
+      <summary>הפירוט המלא, שורה אחר שורה</summary>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>מה</th><th>דולר</th><th>איך חישבנו</th></tr></thead>
+          <tbody>
+            <tr class="cat-row"><th colspan="3" scope="colgroup">טיסות</th></tr>
+            <tr><td>טיסות ישירות תל אביב–טוקיו הלוך-חזור לארבעה, בחגי תשרי</td><td>6,800–10,000</td><td>1,700–2,500 דולר לכרטיס בעונת החגים, כולל מס היציאה של 3,000 ין</td></tr>
+            <tr class="cat-row"><th colspan="3" scope="colgroup">לינה</th></tr>
+            <tr><td>טוקיו, 6 לילות</td><td>1,575–2,625</td><td>42,000–70,000 ין ללילה לחדר משפחתי או לדירת מלון לארבעה</td></tr>
+            <tr><td>ריוקאן בהקונה, לילה אחד באמצע השבוע, עם ארוחת ערב ובוקר</td><td>625–1,000</td><td>25,000–40,000 ין לאדם</td></tr>
+            <tr><td>המאמאטסו, לילה אחד</td><td>125–219</td><td>חדר לארבעה או שני חדרים</td></tr>
+            <tr><td>אוסקה, 4 לילות</td><td>800–1,375</td><td>32,000–55,000 ין ללילה</td></tr>
+            <tr><td>קיוטו, 3 לילות באוקטובר</td><td>825–1,350</td><td>44,000–72,000 ין ללילה, כולל מס הלינה של קיוטו לכל אחד מארבעתכם</td></tr>
+            <tr><td>טוקיו, לילה אחרון</td><td>200–344</td><td>32,000–55,000 ין</td></tr>
+            <tr class="cat-row"><th colspan="3" scope="colgroup">תחבורה ביפן</th></tr>
+            <tr><td>שינקנסן, רכבות שדה התעופה ורכבת להקונה</td><td>1,044–1,125</td><td>כרטיסים בודדים לארבעה, ומגיל 12 משלמים מחיר מבוגר; ה-JR Pass לא משתלם במסלול הזה</td></tr>
+            <tr><td>רכבות מקומיות ומטרו</td><td>275–331</td><td>לארבעה, לכל הטיול</td></tr>
+            <tr><td>שליחת מזוודות פעמיים</td><td>125–169</td><td>מטוקיו לאוסקה, ומקיוטו לשדה התעופה נריטה</td></tr>
+            <tr class="cat-row"><th colspan="3" scope="colgroup">כרטיסים ואטרקציות</th></tr>
+            <tr><td>טוקיו דיסני-סי</td><td>226–249</td><td>9,900–10,900 ין למבוגר, פחות לאהד ולתהל בכרטיס נוער</td></tr>
+            <tr><td>יוניברסל יפן עם Express Pass</td><td>522–922</td><td>8,900–11,900 ין לכרטיס, ועוד 12,000–25,000 ין ל-Express, לכל אחד מארבעתכם</td></tr>
+            <tr><td>מוזיאון נינטנדו</td><td>69</td><td>3,300 ין למבוגר, 2,200 ין לאהד ולתהל</td></tr>
+            <tr><td>teamLab Planets לאהד ולאחד ההורים</td><td>44–53</td><td>המחיר משתנה לפי היום והשעה, ולגילי 13–17 יש מחיר נוער</td></tr>
+            <tr><td>מקדשים, מוזיאונים ושאר הכניסות</td><td>94–144</td><td>מיראיקן, מוזיאון כלי הנגינה, טודאי-ג'י, מוזיאון טזוקה ועוד</td></tr>
+            <tr class="cat-row"><th colspan="3" scope="colgroup">החוויות של אהד</th></tr>
+            <tr><td>מופע טקרזוקה לאהד ולאחד ההורים</td><td>112–175</td><td>9,000–14,000 ין לכרטיס</td></tr>
+            <tr><td>קריוקי לכולם, וקאבוקי לאהד ולאחד ההורים</td><td>38–88</td><td></td></tr>
+            <tr><td>יאמאהה Innovation Road</td><td>0</td><td>הכניסה חינם, בהזמנה מראש</td></tr>
+            <tr class="cat-row"><th colspan="3" scope="colgroup">החוויות של תהל</th></tr>
+            <tr><td>ארוחת בוקר של סושי בשוק טויוסו לשניים</td><td>56–88</td><td>4,500–7,000 ין לאדם</td></tr>
+            <tr><td>ארוחת אומקאסה בגינזה לשניים</td><td>188–375</td><td>15,000–30,000 ין לאדם</td></tr>
+            <tr><td>משחק כדורסל בטויוטה ארנה לשניים</td><td>38–100</td><td>3,000–8,000 ין לכרטיס</td></tr>
+            <tr><td>Round1 Stadium לשניים</td><td>25–38</td><td>2,000–3,000 ין לאדם לכמה שעות</td></tr>
+            <tr class="cat-row"><th colspan="3" scope="colgroup">אוכל</th></tr>
+            <tr><td>אוכל ל-17 יום</td><td>2,125–3,400</td><td>20,000–32,000 ין ליום לארבעה</td></tr>
+            <tr class="cat-row"><th colspan="3" scope="colgroup">לפני הטיסה</th></tr>
+            <tr><td>ביטוח נסיעות ו-eSIM</td><td>330–650</td><td>אין צורך בוויזה</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </details>
+    <div class="two-col cost-notes">
+      <div>
+        <h3>מה ההערכה מניחה</h3>
+        <ul>
+          <li>160 ין לדולר ו-3.30 ש"ח לדולר, כמו בתחילת דצמבר 2026. ין חלש יותר יוזיל את הטיול.</li>
+          <li>מחירי 2026. ב-2027 כנראה יהיו מעט גבוהים יותר.</li>
+          <li>ארבעה נוסעים: ההורים, תהל (16) ואהד (13). ביוניברסל וברכבות שניהם משלמים מחיר מבוגר, מגיל 12. בדיסני-סי, במוזיאון נינטנדו וב-<bdi>teamLab</bdi> יש להם מחיר נוער.</li>
+          <li>לא כולל קניות, ובמיוחד לא את החנויות של נינטנדו ופוקימון.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>איפה אפשר לחסוך</h3>
+        <ul>
+          <li>בטיסות: יציאה בין ראש השנה ליום כיפור זולה יותר מיציאה בחול המועד, וככל שמזמינים מוקדם יותר המחיר נמוך יותר.</li>
+          <li>במסלול הזה כרטיסי רכבת בודדים זולים יותר מ-JR Pass.</li>
+          <li><bdi>Express Pass</bdi> הוא ההוצאה הגדולה ביוניברסל. בלעדיו אפשר לנסות לקבל כרטיס כניסה לאזור נינטנדו באפליקציה של הפארק, ביום הביקור, בלי ודאות.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= BOOKINGS ================= -->
+<section id="book">
+  <div class="wrap">
+    <h2>מה להזמין ומתי</h2>
+    <p class="lead measure">בחגים הטיסות מתייקרות מהר, וביפן הרבה כרטיסים נפתחים במועד קבוע ונגמרים מהר. הכי חשובים הם הטיסות עכשיו, מוזיאון נינטנדו ביולי ודיסני-סי באוגוסט. הסימונים כאן נשמרים בדפדפן.</p>
+
+    <div class="todo-group">
+      <h3>עכשיו, דצמבר 2026</h3>
+      <ul class="todo">
+        <li><label><input type="checkbox" data-id="flights"><span>טיסות ישירות לטוקיו, באל על או בארקיע: יציאה ב-6 באוקטובר וחזרה ב-23 או ב-24 באוקטובר.</span></label></li>
+        <li><label><input type="checkbox" data-id="kyoto"><span>מלון בקיוטו לשלושה לילות מ-19 באוקטובר, וריוקאן בהקונה ל-13 באוקטובר.</span></label></li>
+        <li><label><input type="checkbox" data-id="hotels"><span>שאר המלונות, עם ביטול חינם.</span></label></li>
+        <li><label><input type="checkbox" data-id="passports"><span>לוודא שהדרכונים של ארבעתכם בתוקף לחצי שנה לפחות מיום הנחיתה.</span></label></li>
+      </ul>
+    </div>
+
+    <div class="todo-group">
+      <h3>יולי 2027</h3>
+      <ul class="todo">
+        <li><label><input type="checkbox" data-id="nintendo"><span>מוזיאון נינטנדו: ההגרלה על כרטיסים לאוקטובר פתוחה לאורך יולי. צריך חשבון נינטנדו, אפשר לבחור עד שלושה מועדים, ואת ארבעת המבקרים רושמים כבר בהגרלה, כי השמות נקבעים בה.</span></label></li>
+        <li><label><input type="checkbox" data-id="yamaha"><span>יאמאהה <bdi>Innovation Road</bdi>: ההזמנה נפתחת 90 יום מראש, כלומר בערך ב-17 ביולי עבור 15 באוקטובר. כדאי לבחור את המשבצת הראשונה, שמתחילה ב-10:00.</span></label></li>
+      </ul>
+    </div>
+
+    <div class="todo-group">
+      <h3>אוגוסט 2027</h3>
+      <ul class="todo">
+        <li><label><input type="checkbox" data-id="disney"><span>טוקיו דיסני-סי: הכרטיסים נמכרים חודשיים מראש, מ-14:00 שעון יפן. עבור 8 באוקטובר זה 8 באוגוסט.</span></label></li>
+        <li><label><input type="checkbox" data-id="bleague"><span>כדורסל: כשלוח המשחקים של הליגה היפנית לעונת 2027–28 יתפרסם, לבדוק אם יש משחק בית בטויוטה ארנה טוקיו ב-11 באוקטובר, ולקנות שני כרטיסים.</span></label></li>
+        <li><label><input type="checkbox" data-id="usj"><span>יוניברסל יפן: כרטיס ל-18 באוקטובר ו-<bdi>Express Pass</bdi> שכולל כניסה ל-<bdi>Super Nintendo World</bdi>.</span></label></li>
+        <li><label><input type="checkbox" data-id="taka"><span>טקרזוקה: לבדוק מה עולה ב-16 באוקטובר. המכירה לתיירים נפתחת ביום שלישי הראשון אחרי פתיחת המכירה ביפן, ויש מגבלה של שני כרטיסים בכל הזמנה, בדיוק מה שצריך לאהד ולאחד ההורים.</span></label></li>
+      </ul>
+    </div>
+
+    <div class="todo-group">
+      <h3>ספטמבר 2027</h3>
+      <ul class="todo">
+        <li><label><input type="checkbox" data-id="teamlab"><span><bdi>teamLab Planets</bdi> ל-11 באוקטובר, לאהד ולאחד ההורים, שבועיים-שלושה מראש.</span></label></li>
+        <li><label><input type="checkbox" data-id="toyosu"><span>שוק טויוסו: מי שרוצה לצפות במכירת הטונה מקרוב נרשם להגרלה על מקומות בתצפית התחתונה. ההגרלה לכל חודש נערכת בתחילת החודש שלפניו, אז לאוקטובר זה בתחילת ספטמבר. בלי הגרלה צופים מחלונות הקומה השנייה.</span></label></li>
+        <li><label><input type="checkbox" data-id="omakase"><span>מקום לשניים בדלפק אומקאסה בגינזה ל-12 באוקטובר.</span></label></li>
+        <li><label><input type="checkbox" data-id="chabad"><span>אם רוצים כל נדרי או ארוחה בסוכה, להירשם בבית חב"ד בטוקיו.</span></label></li>
+        <li><label><input type="checkbox" data-id="jidai"><span>מקומות ישיבה לפסטיבל העידנים ב-22 באוקטובר, אם רוצים.</span></label></li>
+        <li><label><input type="checkbox" data-id="misc"><span>eSIM, ביטוח נסיעות שמכסה ביטולים בגלל מזג אוויר, ורישום ב-<bdi>Visit Japan Web</bdi> לפני הטיסה.</span></label></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ================= GOOD TO KNOW ================= -->
+<section id="know">
+  <div class="wrap">
+    <h2>חשוב לדעת</h2>
+    <dl class="facts">
+      <dt>ימי לימודים</dt>
+      <dd>לוח החופשות של תשפ"ח עוד לא פורסם. בתשפ"ז חופשת סוכות התחילה כבר בערב יום כיפור. אם כך יהיה גם הפעם, אהד ותהל יפספסו כשלושה ימי לימודים לפני יום כיפור.</dd>
+      <dt>החגים ביפן</dt>
+      <dd>יום כיפור נופל על יום שני, 11 באוקטובר, שהוא גם חג ביפן, יום הספורט. בית חב"ד בטוקיו מקיים תפילות בחגים ואירועים בסוכות ובשמחת תורה, ויש גם בית חב"ד בקיוטו.</dd>
+      <dt>כניסה ליפן</dt>
+      <dd>ישראלים לא צריכים ויזה לביקור של עד 90 יום. כדאי שהדרכון יהיה בתוקף לחצי שנה לפחות.</dd>
+      <dt>מס יציאה</dt>
+      <dd>מיולי 2026 מס היציאה מיפן הוא 3,000 ין לאדם. הוא נגבה כחלק ממחיר כרטיס הטיסה.</dd>
+      <dt>מס לינה בקיוטו</dt>
+      <dd>מאז מרץ 2026 משלמים לכל אדם לכל לילה 400 ין בחדר שעולה 6,000–19,999 ין לאדם, ו-1,000 ין בחדר שעולה 20,000–49,999 ין לאדם.</dd>
+      <dt>רכבות</dt>
+      <dd>JR Pass לשבעה ימים עולה 50,000 ין, וזה יותר מכל השינקנסנים במסלול הזה. משתמשים בכרטיס נטען בטלפון לרכבות ולמטרו, וקונים כרטיסי שינקנסן בנפרד.</dd>
+      <dt>מזג אוויר</dt>
+      <dd>אוקטובר ביפן נעים: חמים ביום וקריר יותר בערב. תחילת החודש עדיין בעונת הטייפונים, אז כדאי לבדוק תחזית לפני ימי הפארקים ולהשאיר קצת גמישות בתכנית.</dd>
+      <dt>שפה</dt>
+      <dd>טקרזוקה וקאבוקי מוצגים ביפנית, אבל הם חוויה של מוזיקה, תלבושות ותפאורה גם בלי להבין כל מילה.</dd>
+      <dt>מזוודות</dt>
+      <dd>שירות שליחת המזוודות של יפן מעביר מזוודות בין מלונות, וגם לשדה התעופה, תוך יום-יומיים. ככה נוסעים עם תיק קטן בהקונה ובהמאמאטסו, ושולחים את המזוודות מקיוטו ישר לנריטה.</dd>
+      <dt>מעיינות חמים</dt>
+      <dd>במעיין ציבורי נכנסים בלי בגד ים ובנפרד לגברים ולנשים. לכן לערב החגיגה כדאי ריוקאן עם מעיין פרטי למשפחה.</dd>
+    </dl>
+  </div>
+</section>
+
+<!-- ================= OPEN QUESTIONS ================= -->
+<section id="open">
+  <div class="wrap">
+    <h2>שאלות פתוחות</h2>
+    <ul class="questions">
+      <li>באילו ימים טסות אל על וארקיע לטוקיו באוקטובר 2027? כל המסלול יזוז לפיהן, ובמיוחד יום החזרה, שנופל על שמחת תורה.</li>
+      <li><bdi>The Weeknd</bdi> סיים את סיבוב ההופעות שלו בנובמבר 2026 ועוד לא הודיע על הופעות ב-2027. כדאי לבדוק קרוב לטיול אילו אמנים מערביים מופיעים בטוקיו ובאוסקה באוקטובר.</li>
+      <li>אם אין משחק כדורסל בטויוטה ארנה ב-11 באוקטובר, אפשר לחפש משחק של אוסקה או של קיוטו באותו שבוע, או להסתפק במגרשים של <bdi>Round1</bdi>.</li>
+      <li>רוצים לציין את יום כיפור או את סוכות בבית חב"ד, או שאלה ימי טיול רגילים?</li>
+      <li>מה עושים אם לא זוכים בהגרלה של מוזיאון נינטנדו? אפשר להחליף בחנות נינטנדו בקיוטו או באוסקה.</li>
+      <li>איזה מופע טקרזוקה עולה באוקטובר 2027?</li>
+      <li>רוצים להישאר בקיוטו לפסטיבל האש בכפר קורמה בערב 22 באוקטובר? זה אומר לילה נוסף בקיוטו וטיסה ב-24 באוקטובר.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================= SOURCES ================= -->
+<section id="sources">
+  <div class="wrap">
+    <h2>מקורות</h2>
+    <ul class="sources">
+      <li><a href="https://www.hebcal.com/holidays/2027-2028">חגי תשרי תשפ"ח</a></li>
+      <li><a href="https://www.chabad.org/high/tishrei-home.asp">ראש השנה ויום כיפור 2027</a></li>
+      <li><a href="https://www.israelhayom.co.il/vacation-calendar">חופשת סוכות בלוח החופשות של תשפ"ז</a></li>
+      <li><a href="https://www.mako.co.il/news-money/consumer/Article-0048a8e2f993381027.htm">מחירי טיסות בחגי תשרי</a></li>
+      <li><a href="https://en.globes.co.il/en/article-1001544694">ארקיע מתחילה לטוס לטוקיו</a></li>
+      <li><a href="https://www.flightsfrom.com/TLV-NRT">טיסות ישירות תל אביב–טוקיו: משך ומחיר</a></li>
+      <li><a href="https://museum.nintendo.com/en/guide/visit-flow/">מוזיאון נינטנדו: הגרלת הכרטיסים</a></li>
+      <li><a href="https://museum.nintendo.com/en/guide/">מוזיאון נינטנדו: מחירים וימי סגירה</a></li>
+      <li><a href="https://tdrexplorer.com/universal-studios-japan-tickets/">יוניברסל יפן: מחירי כרטיסים</a></li>
+      <li><a href="https://tdrexplorer.com/halloween-horror-nights-2026-at-universal-studios-japan/">יוניברסל יפן: עונת ההאלווין</a></li>
+      <li><a href="https://happyell.co.jp/world/?p=755">יוניברסל יפן: כניסה ל-<bdi>Super Nintendo World</bdi></a></li>
+      <li><a href="https://www.tokyodisneyresort.jp/en/ticket/index/202607/">טוקיו דיסני: מחירים ומועדי מכירה</a></li>
+      <li><a href="https://www.tokyodisneyresort.jp/en/topics/event/halloween2026/tds.html">דיסני-סי: האלווין</a></li>
+      <li><a href="https://www.yamaha.com/en/about/innovation/access">יאמאהה <bdi>Innovation Road</bdi>: הזמנה ומשבצות</a></li>
+      <li><a href="https://www.inhamamatsu.com/art/innovation-road.php">יאמאהה <bdi>Innovation Road</bdi>: ימי סגירה</a></li>
+      <li><a href="https://www.inhamamatsu.com/art/museum-of-Musical-Instruments.php">מוזיאון כלי הנגינה של המאמאטסו</a></li>
+      <li><a href="https://kageki.hankyu.co.jp/english/revue/2025/beaubrummell/index_tokyo.html">טקרזוקה: מחירי כרטיסים</a></li>
+      <li><a href="https://kageki.hankyu.co.jp/english/revue/2026/rrr/index_tokyo.html">טקרזוקה: מכירה לתיירים</a></li>
+      <li><a href="https://teamlab.art/e/planets/"><bdi>teamLab Planets</bdi></a></li>
+      <li><a href="https://www.inyourpocket.com/japan/kyoto/events/jidai-matsuri">פסטיבל העידנים 2027</a></li>
+      <li><a href="https://www.discoverkyoto.com/event-calendar/october/">קיוטו באוקטובר: פסטיבלים</a></li>
+      <li><a href="https://www.travelvoice.jp/english/the-hotel-occupancy-rate-in-kyoto-city-may-be-down-5-points-in-december-2025-if-chinese-guests-halve">מלונות בקיוטו באוקטובר</a></li>
+      <li><a href="https://www.chabad.jp/?hl=en-US">בית חב"ד ביפן</a></li>
+      <li><a href="https://www.mlit.go.jp/kankocho/content/001996466.pdf">מס היציאה מיפן</a></li>
+      <li><a href="https://kyoto.travel/en/news/tax-change/">מס הלינה בקיוטו</a></li>
+      <li><a href="https://www.klook.com/blog/jr-pass-usage-calculator/">JR Pass מול כרטיסים בודדים</a></li>
+      <li><a href="https://www.israel.emb-japan.go.jp/itpr_en/visa.html">שגרירות יפן: פטור מוויזה לישראלים</a></li>
+      <li><a href="https://mufgresearch.com/fx/jpy-weekly-7-december-2026/">שער הין בדצמבר 2026</a></li>
+    </ul>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="bulbs" aria-hidden="true"></div>
+  <div class="wrap">
+    <p>נבנה בשביל אהד, לכבוד בר המצווה. גרסת יפן לחגי תשרי, עודכן ב-11 בדצמבר 2026.</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  // Browser storage helpers (may be unavailable, e.g. in private mode)
+  function load(key) {
+    try { return JSON.parse(localStorage.getItem(key)) || {}; } catch (e) { return {}; }
+  }
+  function save(key, value) {
+    try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) { /* ignore */ }
+  }
+
+  // ---------- Countdown ----------
+  var cd = document.getElementById("countdown");
+  if (cd) {
+    var start = new Date(2027, 9, 6);   // 6 October 2027
+    var end = new Date(2027, 9, 24);    // day after the flight home
+    var now = new Date();
+    var day = 86400000;
+    if (now < start) {
+      var days = Math.ceil((start - now) / day);
+      cd.textContent = days === 1 ? "מחר המראה!" : "עוד " + days + " ימים להמראה";
+    } else if (now < end) {
+      cd.textContent = "הטיול בעיצומו";
+    } else {
+      cd.textContent = "הטיול הסתיים. איזה כיף היה!";
+    }
+  }
+
+  // ---------- Interest filters ----------
+  var buttons = Array.prototype.slice.call(document.querySelectorAll(".filter"));
+  var itinerary = document.getElementById("itinerary");
+  var active = [];
+
+  function applyFilters() {
+    buttons.forEach(function (b) {
+      var f = b.getAttribute("data-filter");
+      b.setAttribute("aria-pressed", f === "all" ? String(active.length === 0) : String(active.indexOf(f) !== -1));
+    });
+    itinerary.classList.toggle("filtering", active.length > 0);
+    document.querySelectorAll(".day").forEach(function (d) {
+      var any = false;
+      d.querySelectorAll(".acts li").forEach(function (li) {
+        var tags = (li.getAttribute("data-tags") || "").split(" ");
+        var hit = active.some(function (a) { return tags.indexOf(a) !== -1; });
+        li.classList.toggle("match", hit);
+        if (hit) { any = true; }
+      });
+      d.classList.toggle("has-match", any);
+    });
+  }
+
+  buttons.forEach(function (b) {
+    b.addEventListener("click", function () {
+      var f = b.getAttribute("data-filter");
+      if (f === "all") {
+        active = [];
+      } else if (active.indexOf(f) === -1) {
+        active.push(f);
+      } else {
+        active = active.filter(function (a) { return a !== f; });
+      }
+      applyFilters();
+    });
+  });
+
+  // ---------- Scoreboard ----------
+  var MOMENTS = [
+    { id: "nmuseum",  name: "מוזיאון נינטנדו",              where: "אוג'י, 20.10" },
+    { id: "snw",      name: "Super Nintendo World",         where: "יוניברסל יפן, 18.10" },
+    { id: "yamaha",   name: "יאמאהה Innovation Road",       where: "המאמאטסו, 15.10" },
+    { id: "karaoke",  name: "קריוקי: אירוויזיון ו-The Weeknd", where: "טוקיו, 9.10" },
+    { id: "taka",     name: "מופע טקרזוקה",                 where: "טקרזוקה, 16.10" },
+    { id: "ryokan",   name: "ערב החגיגה בריוקאן",            where: "הקונה, 13.10" },
+    { id: "disneysea",name: "דיסני-סי בהאלווין",             where: "טוקיו, 8.10" },
+    { id: "jidai",    name: "פסטיבל העידנים",               where: "קיוטו, 22.10" },
+    { id: "akiba",    name: "אקיהברה",                      where: "טוקיו, 11.10" },
+    { id: "teamlab",  name: "teamLab Planets",              where: "טוקיו, 11.10" },
+    { id: "toyosu",   name: "שוק הדגים טויוסו",             where: "טוקיו, 9.10" },
+    { id: "harajuku", name: "שופינג בהרג'וקו ובשיבויה",      where: "טוקיו, 9.10" },
+    { id: "round1",   name: "Round1 באודאיבה",              where: "טוקיו, 11.10" },
+    { id: "bleague",  name: "משחק כדורסל בטויוטה ארנה",     where: "טוקיו, 11.10" },
+    { id: "omakase",  name: "אומקאסה בגינזה",               where: "טוקיו, 12.10" },
+    { id: "amemura",  name: "שינסאיבאשי ואמריקה-מורה",      where: "אוסקה, 16.10" },
+    { id: "kuromon",  name: "שוק קורומון",                  where: "אוסקה, 17.10" },
+    { id: "nara",     name: "הצבאים של נארה",               where: "21.10" }
+  ];
+  var VALUES = [12, 10, 8, 7, 6, 5, 4, 3, 2, 1];
+  var KEYS = { ehud: "ehud-japan-score", tahel: "tahel-japan-score" };
+  var SCORE_KEY = KEYS.ehud;
+  var score = load(SCORE_KEY);
+  var board = document.getElementById("board");
+  var remaining = document.getElementById("remaining");
+  var juryBtns = Array.prototype.slice.call(document.querySelectorAll("[data-jury]"));
+  juryBtns.forEach(function (jb) {
+    jb.addEventListener("click", function () {
+      SCORE_KEY = KEYS[jb.getAttribute("data-jury")];
+      score = load(SCORE_KEY);
+      juryBtns.forEach(function (x) { x.setAttribute("aria-pressed", String(x === jb)); });
+      renderBoard();
+    });
+  });
+
+  function renderBoard(focusId) {
+    var order = MOMENTS.slice().sort(function (a, b) {
+      return (score[b.id] || 0) - (score[a.id] || 0) || MOMENTS.indexOf(a) - MOMENTS.indexOf(b);
+    });
+    board.textContent = "";
+    order.forEach(function (m) {
+      var pts = score[m.id] || 0;
+      var li = document.createElement("li");
+      li.className = "row" + (pts ? " scored" : "");
+
+      var p = document.createElement("span");
+      p.className = "pts";
+      p.textContent = pts ? String(pts) : "–";
+      p.setAttribute("aria-hidden", "true");
+
+      var what = document.createElement("span");
+      what.className = "what";
+      var b = document.createElement("b");
+      var bd = document.createElement("bdi");
+      bd.textContent = m.name;
+      b.appendChild(bd);
+      var w = document.createElement("span");
+      w.textContent = m.where;
+      what.appendChild(b);
+      what.appendChild(w);
+
+      var sel = document.createElement("select");
+      sel.id = "sel-" + m.id;
+      sel.setAttribute("aria-label", "נקודות ל" + m.name);
+      var none = document.createElement("option");
+      none.value = "";
+      none.textContent = "בלי נקודות";
+      sel.appendChild(none);
+      VALUES.forEach(function (v) {
+        var o = document.createElement("option");
+        o.value = String(v);
+        o.textContent = v + " נקודות";
+        sel.appendChild(o);
+      });
+      sel.value = pts ? String(pts) : "";
+      sel.addEventListener("change", function () {
+        var v = Number(sel.value);
+        Object.keys(score).forEach(function (k) {
+          if (k !== m.id && score[k] === v) { delete score[k]; }
+        });
+        if (v) { score[m.id] = v; } else { delete score[m.id]; }
+        save(SCORE_KEY, score);
+        renderBoard(m.id);
+      });
+
+      li.appendChild(p);
+      li.appendChild(what);
+      li.appendChild(sel);
+      board.appendChild(li);
+    });
+
+    var given = Object.keys(score).map(function (k) { return score[k]; });
+    var left = VALUES.filter(function (v) { return given.indexOf(v) === -1; });
+    remaining.textContent = "";
+    if (left.length === 0) {
+      remaining.textContent = "כל הנקודות חולקו. ";
+    } else {
+      remaining.appendChild(document.createTextNode("נקודות שעוד לא חולקו: "));
+      var lb = document.createElement("b");
+      lb.textContent = left.join(", ");
+      remaining.appendChild(lb);
+      remaining.appendChild(document.createTextNode(" "));
+    }
+    if (given.length) {
+      var r = document.createElement("button");
+      r.type = "button";
+      r.className = "reset";
+      r.textContent = "איפוס הלוח";
+      r.addEventListener("click", function () {
+        score = {};
+        save(SCORE_KEY, score);
+        renderBoard();
+      });
+      remaining.appendChild(r);
+    }
+
+    if (focusId) {
+      var el = document.getElementById("sel-" + focusId);
+      if (el) { el.focus(); }
+    }
+  }
+  if (board) { renderBoard(); }
+
+  // ---------- Booking checklist ----------
+  var TODO_KEY = "ehud-japan-todo";
+  var done = load(TODO_KEY);
+  document.querySelectorAll(".todo input[type=checkbox]").forEach(function (box) {
+    var id = box.getAttribute("data-id");
+    box.checked = !!done[id];
+    box.addEventListener("change", function () {
+      if (box.checked) { done[id] = true; } else { delete done[id]; }
+      save(TODO_KEY, done);
+    });
+  });
+})();
+</script>
+</body>
+</html>
