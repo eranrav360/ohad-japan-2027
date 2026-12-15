@@ -8,6 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800&family=Karantina:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
 <style>
   :root {
     --stage: #1D1A6B;
@@ -365,6 +366,30 @@
     .cost-detail summary { display: none; }
   }
 
+  /* route map */
+  .map-views { display: flex; flex-wrap: wrap; gap: .5rem; list-style: none; padding: 0; margin: 0 0 .8rem; }
+  .map-views button { font: inherit; font-weight: 700; font-size: .95rem; padding: .3rem .9rem; border-radius: 999px; border: 1px solid var(--rule); background: #fff; color: var(--ink); cursor: pointer; }
+  .map-views button[aria-pressed="true"] { background: var(--stage); border-color: var(--stage); color: #fff; }
+  .map-views button:focus-visible { outline: 3px solid var(--marquee); outline-offset: 2px; }
+  #route-map { height: 500px; border-radius: 10px; border: 1px solid var(--rule); background: #E8ECEF; z-index: 0; }
+  .map-legend { display: flex; flex-wrap: wrap; gap: .4rem 1.2rem; list-style: none; padding: 0; margin: .7rem 0 0; font-size: .95rem; color: var(--muted); }
+  .map-legend li { display: flex; align-items: center; gap: .4rem; }
+  .map-legend .dot { width: .85rem; height: .85rem; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.25); }
+  .map-fallback { margin: .6rem 0 0; color: var(--muted); }
+  .pin { width: 28px; height: 28px; border-radius: 50%; background: var(--c); color: #fff; border: 2px solid #fff; box-shadow: 0 1px 4px rgba(0,0,0,.35); display: grid; place-items: center; font: 800 14px/1 Assistant, sans-serif; }
+  .pin.air { font-size: 13px; }
+  .leaflet-tooltip.map-label { direction: rtl; font: 700 13px/1.2 Assistant, sans-serif; color: var(--ink); background: rgba(255,255,255,.92); border: 0; box-shadow: 0 1px 3px rgba(0,0,0,.25); padding: 2px 6px; }
+  .leaflet-tooltip.map-label::before { display: none; }
+  .leaflet-tooltip.map-hover { direction: rtl; font: 600 13px/1.3 Assistant, sans-serif; }
+  .leaflet-popup-content { direction: rtl; text-align: right; font: 400 14px/1.45 Assistant, sans-serif; color: var(--ink); margin: 10px 14px; }
+  .leaflet-popup-content b { font-size: 15px; }
+  .leaflet-popup-content .when { color: var(--muted); font-weight: 700; }
+  .leaflet-popup-content a { font-weight: 700; }
+  @media (max-width: 560px) { #route-map { height: 400px; } }
+  .day { scroll-margin-top: 4.5rem; }
+  @media print { .map-block { display: none; } }
+#route-map.labels-off .map-label:not(.always){display:none}
+
   .t-culture { background: #F1E4FB; color: #6A2C91; }
   .compare { min-width: 40rem; }
   .compare td:first-child { font-weight: 800; white-space: nowrap; }
@@ -429,6 +454,30 @@
     .name { color: var(--stage) !important; text-shadow: none; }
     .name::before { display: none; }
   }
+
+  /* route map */
+  .map-views { display: flex; flex-wrap: wrap; gap: .5rem; list-style: none; padding: 0; margin: 0 0 .8rem; }
+  .map-views button { font: inherit; font-weight: 700; font-size: .95rem; padding: .3rem .9rem; border-radius: 999px; border: 1px solid var(--rule); background: #fff; color: var(--ink); cursor: pointer; }
+  .map-views button[aria-pressed="true"] { background: var(--stage); border-color: var(--stage); color: #fff; }
+  .map-views button:focus-visible { outline: 3px solid var(--marquee); outline-offset: 2px; }
+  #route-map { height: 500px; border-radius: 10px; border: 1px solid var(--rule); background: #E8ECEF; z-index: 0; }
+  .map-legend { display: flex; flex-wrap: wrap; gap: .4rem 1.2rem; list-style: none; padding: 0; margin: .7rem 0 0; font-size: .95rem; color: var(--muted); }
+  .map-legend li { display: flex; align-items: center; gap: .4rem; }
+  .map-legend .dot { width: .85rem; height: .85rem; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.25); }
+  .map-fallback { margin: .6rem 0 0; color: var(--muted); }
+  .pin { width: 28px; height: 28px; border-radius: 50%; background: var(--c); color: #fff; border: 2px solid #fff; box-shadow: 0 1px 4px rgba(0,0,0,.35); display: grid; place-items: center; font: 800 14px/1 Assistant, sans-serif; }
+  .pin.air { font-size: 13px; }
+  .leaflet-tooltip.map-label { direction: rtl; font: 700 13px/1.2 Assistant, sans-serif; color: var(--ink); background: rgba(255,255,255,.92); border: 0; box-shadow: 0 1px 3px rgba(0,0,0,.25); padding: 2px 6px; }
+  .leaflet-tooltip.map-label::before { display: none; }
+  .leaflet-tooltip.map-hover { direction: rtl; font: 600 13px/1.3 Assistant, sans-serif; }
+  .leaflet-popup-content { direction: rtl; text-align: right; font: 400 14px/1.45 Assistant, sans-serif; color: var(--ink); margin: 10px 14px; }
+  .leaflet-popup-content b { font-size: 15px; }
+  .leaflet-popup-content .when { color: var(--muted); font-weight: 700; }
+  .leaflet-popup-content a { font-weight: 700; }
+  @media (max-width: 560px) { #route-map { height: 400px; } }
+  .day { scroll-margin-top: 4.5rem; }
+  @media print { .map-block { display: none; } }
+#route-map.labels-off .map-label:not(.always){display:none}
 </style>
 </head>
 <body>
@@ -454,6 +503,7 @@
 
 <nav class="toc" aria-label="ניווט בעמוד">
   <ul>
+    <li><a href="#map">מפה</a></li>
     <li><a href="#route">המסלול</a></li>
     <li><a href="#score">לוח הניקוד</a></li>
     <li><a href="#stay">לינה</a></li>
@@ -466,6 +516,23 @@
 </nav>
 
 <main>
+
+
+<!-- ================= MAP ================= -->
+<section id="map" class="map-block">
+  <div class="wrap">
+    <h2>המסלול על המפה</h2>
+    <p class="lead measure">תחנות הלינה ממוספרות לפי הסדר, והמסלול חוזר בסוף לטוקיו. הנקודות הקטנות הן המקומות שמבקרים בהם, ולחיצה על נקודה מראה מתי מגיעים אליה ומקשרת לימים במסלול.</p>
+    <ul class="map-views" aria-label="אזור במפה">
+      <li><button type="button" data-view="all" aria-pressed="true">כל המסלול</button></li>
+      <li><button type="button" data-view="tokyo" aria-pressed="false">טוקיו והסביבה</button></li>
+      <li><button type="button" data-view="kansai" aria-pressed="false">אוסקה, קיוטו ונארה</button></li>
+    </ul>
+    <div id="route-map" dir="ltr" role="region" aria-label="מפת המסלול"></div>
+    <ul class="map-legend" id="map-legend"></ul>
+    <p class="map-fallback" id="map-fallback" hidden>המפה צריכה חיבור לאינטרנט. כל התחנות מופיעות גם במסלול שלמטה.</p>
+  </div>
+</section>
 
 <!-- ================= ITINERARY ================= -->
 <section id="route">
@@ -495,7 +562,7 @@
       <div class="leg-head"><h3>טוקיו</h3><span class="when">7–12 באוקטובר</span></div>
       <p class="leg-lead">שישה ימים בעיר: דיסני-סי בעונת ההאלווין, שוק הדגים, נינטנדו ושופינג בשיבויה ובהרג'וקו, משחקים וכדורסל באודאיבה, יום בחוף, ויום של במה, מוזיקה וסושי בגינזה.</p>
       <ol class="days">
-        <li class="day">
+        <li class="day" id="d-7">
           <div class="date"><span class="num">7</span><span class="dow">יום ה'</span></div>
           <div>
             <h4>נחיתה בטוקיו</h4>
@@ -506,7 +573,7 @@
             <p class="night">לינה: <b>שינג'וקו</b></p>
           </div>
         </li>
-        <li class="day">
+        <li class="day" id="d-8">
           <div class="date"><span class="num">8</span><span class="dow">יום ו'</span></div>
           <div>
             <h4>דיסני-סי בהאלווין</h4>
@@ -518,7 +585,7 @@
             <p class="night">לינה: <b>שינג'וקו</b></p>
           </div>
         </li>
-        <li class="day">
+        <li class="day" id="d-9">
           <div class="date"><span class="num">9</span><span class="dow">שבת</span></div>
           <div>
             <h4>צוקיג'י, שיבויה והרג'וקו</h4>
@@ -532,7 +599,7 @@
             <p class="night">לינה: <b>שינג'וקו</b></p>
           </div>
         </li>
-        <li class="day">
+        <li class="day" id="d-10">
           <div class="date"><span class="num">10</span><span class="dow">יום א'</span></div>
           <div>
             <h4>קמקורה ואנושימה</h4>
@@ -544,7 +611,7 @@
             <p class="night">לינה: <b>שינג'וקו</b></p>
           </div>
         </li>
-        <li class="day">
+        <li class="day" id="d-11">
           <div class="date"><span class="num">11</span><span class="dow">יום ב'</span></div>
           <div>
             <h4>משחקים, רובוטים וכדורסל</h4>
@@ -557,7 +624,7 @@
             <p class="night">לינה: <b>שינג'וקו</b></p>
           </div>
         </li>
-        <li class="day">
+        <li class="day" id="d-12">
           <div class="date"><span class="num">12</span><span class="dow">יום ג'</span></div>
           <div>
             <h4>במה, מוזיקה וסושי</h4>
@@ -576,38 +643,38 @@
       <div class="leg-head"><h3>הקונה והמאמאטסו</h3><span class="when">13–15 באוקטובר</span></div>
       <p class="leg-lead">יום של הרים ומעיינות חמים, ואז עצירה בהמאמאטסו, עיר המוזיקה של יפן, שבה נמצאות יאמאהה, קוואי ורולנד.</p>
       <ol class="days">
-        <li class="day">
+        <li class="day" id="d-13">
           <div class="date"><span class="num">13</span><span class="dow">יום ד'</span></div>
           <div>
             <h4>הקונה</h4>
             <ul class="acts">
               <li>רכבת <bdi>Romancecar</bdi> משינג'וקו להקונה, כשעה וחצי. המזוודות הגדולות נשלחות ישר לאוסקה, וממשיכים עם תיק קטן.</li>
               <li data-tags="nature"><span class="chip t-nature">טבע וחופים</span>לולאת הקונה: רכבל מעל עמק הגופרית אוואקודני, ספינה באגם אשי, ונוף להר פוג'י אם השמיים בהירים.</li>
-              <li data-tags="culture food ehud" class="ehud"><span class="ehud-tag">הרגע של אהד</span>בערב ריוקאן עם מעיין חם פרטי וארוחת קאייסקי. זה ערב החגיגה לבר המצווה, ובאמצע השבוע הוא גם זול יותר. כדאי לשאול את הריוקאן מראש אם אפשר להוסיף לארוחה עוגת שוקולד, ולבקש לאהד מנה פשוטה במקום הקאייסקי, כמו אורז ועוף מטוגן.</li>
+              <li data-tags="culture food ehud" class="ehud"><span class="ehud-tag">הרגע של אהד</span>בערב ריוקאן עם מעיין חם פרטי וארוחת קאייסקי. זה ערב החגיגה לבר המצווה, ובאמצע השבוע הוא גם זול יותר. כדאי לשאול את הריוקאן מראש אם אפשר להוסיף לארוחה עוגת שוקולד, ולבקש לאהד מנה פשוטה במקום הקאייסקי, כמו אורז ושניצלונים.</li>
             </ul>
             <p class="night">לינה: <b>הקונה</b></p>
           </div>
         </li>
-        <li class="day">
+        <li class="day" id="d-14">
           <div class="date"><span class="num">14</span><span class="dow">יום ה'</span></div>
           <div>
             <h4>עיר המוזיקה</h4>
             <ul class="acts">
               <li>שינקנסן מאודווארה להמאמאטסו, כשעה.</li>
               <li data-tags="music ehud" class="ehud"><span class="ehud-tag">הרגע של אהד</span><span class="chip t-music">מוזיקה</span>מוזיאון כלי הנגינה של המאמאטסו: יותר מ-1,300 כלים מכל העולם, כולל כלים יפניים מסורתיים.</li>
-              <li data-tags="food culture"><span class="chip t-food">אוכל ומסעדות</span>בערב צלופח צלוי, המאכל שהעיר מפורסמת בו. אהד יכול להזמין במקומו צ'יקן קאטסו או עוף מטוגן עם אורז.</li>
+              <li data-tags="food culture"><span class="chip t-food">אוכל ומסעדות</span>בערב צלופח צלוי, המאכל שהעיר מפורסמת בו. אהד יכול להזמין במקומו צ'יקן קאטסו או נאגטס עם אורז.</li>
             </ul>
             <p class="night">לינה: <b>המאמאטסו</b></p>
           </div>
         </li>
-        <li class="day">
+        <li class="day" id="d-15">
           <div class="date"><span class="num">15</span><span class="dow">יום ו'</span></div>
           <div>
             <h4>יאמאהה, ואז אוסקה</h4>
             <p class="holiday">ערב סוכות</p>
             <ul class="acts">
               <li class="split" data-tags="music tech ehud tahel"><span class="split-head">מתפצלים</span><div class="split-grid"><div class="half ehud-half"><span class="ehud-tag">אהד ואחד ההורים</span><span class="chip t-music">מוזיקה</span>ב-10:00 <bdi>Innovation Road</bdi>, המוזיאון של יאמאהה: ההיסטוריה של החברה, ועמדות שבהן אפשר לנגן על פסנתרים וסינתיסייזרים. הכניסה חינם, רק בהזמנה מראש.</div><div class="half tahel-half"><span class="tahel-tag">תהל וההורה השני</span>בוקר בלי שעון מעורר וארוחת בוקר מאוחרת. נפגשים בצהריים בתחנה.</div></div></li>
-              <li data-tags="food tahel" class="tahel"><span class="tahel-tag">הרגע של תהל</span><span class="chip t-food">אוכל ומסעדות</span>בצהריים שינקנסן לאוסקה, כשעה וחצי. בערב דוטונבורי, רחוב האורות והאוכל: טאקויאקי, אוקונומיאקי וקושיקאטסו. לאהד הקושיקאטסו, שיפודים מטוגנים בפירורי לחם, כמו שניצלונים על מקל.</li>
+              <li data-tags="food tahel" class="tahel"><span class="tahel-tag">הרגע של תהל</span><span class="chip t-food">אוכל ומסעדות</span>בצהריים שינקנסן לאוסקה, כשעה וחצי. בערב דוטונבורי, רחוב האורות והאוכל: טאקויאקי, אוקונומיאקי וקושיקאטסו. לאהד הקושיקאטסו: שניצלונים על מקל.</li>
             </ul>
             <p class="night">לינה: <b>אוסקה</b></p>
           </div>
@@ -618,7 +685,7 @@
       <div class="leg-head"><h3>אוסקה</h3><span class="when">16–18 באוקטובר</span></div>
       <p class="leg-lead">מחזמר טקרזוקה לאהד ושופינג לתהל, יום של אוכל ומשחקים בעיר, ויום ביוניברסל בעונת ההאלווין.</p>
       <ol class="days">
-        <li class="day">
+        <li class="day" id="d-16">
           <div class="date"><span class="num">16</span><span class="dow">שבת</span></div>
           <div>
             <h4>טקרזוקה ושינסאיבאשי</h4>
@@ -629,7 +696,7 @@
             <p class="night">לינה: <b>אוסקה</b></p>
           </div>
         </li>
-        <li class="day">
+        <li class="day" id="d-17">
           <div class="date"><span class="num">17</span><span class="dow">יום א'</span></div>
           <div>
             <h4>אוכל ומשחקים</h4>
@@ -641,7 +708,7 @@
             <p class="night">לינה: <b>אוסקה</b></p>
           </div>
         </li>
-        <li class="day">
+        <li class="day" id="d-18">
           <div class="date"><span class="num">18</span><span class="dow">יום ב'</span></div>
           <div>
             <h4>יוניברסל סטודיוס יפן</h4>
@@ -658,7 +725,7 @@
       <div class="leg-head"><h3>קיוטו, ובחזרה לטוקיו</h3><span class="when">19–23 באוקטובר</span></div>
       <p class="leg-lead">שלושה ימים בקיוטו עם מוזיאון נינטנדו, שוק נישיקי והצבאים של נארה, פסטיבל העידנים ביום האחרון, ואז טוקיו והטיסה הביתה.</p>
       <ol class="days">
-        <li class="day">
+        <li class="day" id="d-19">
           <div class="date"><span class="num">19</span><span class="dow">יום ג'</span></div>
           <div>
             <h4>שערים אדומים ושוק נישיקי</h4>
@@ -669,7 +736,7 @@
             <p class="night">לינה: <b>קיוטו</b></p>
           </div>
         </li>
-        <li class="day">
+        <li class="day" id="d-20">
           <div class="date"><span class="num">20</span><span class="dow">יום ד'</span></div>
           <div>
             <h4>מוזיאון נינטנדו</h4>
@@ -680,7 +747,7 @@
             <p class="night">לינה: <b>קיוטו</b></p>
           </div>
         </li>
-        <li class="day">
+        <li class="day" id="d-21">
           <div class="date"><span class="num">21</span><span class="dow">יום ה'</span></div>
           <div>
             <h4>נארה</h4>
@@ -690,19 +757,19 @@
             <p class="night">לינה: <b>קיוטו</b></p>
           </div>
         </li>
-        <li class="day">
+        <li class="day" id="d-22">
           <div class="date"><span class="num">22</span><span class="dow">יום ו'</span></div>
           <div>
             <h4>פסטיבל העידנים, ואז טוקיו</h4>
             <p class="holiday">ערב שמחת תורה</p>
             <ul class="acts">
               <li data-tags="culture stage ehud" class="ehud"><span class="ehud-tag">הרגע של אהד</span><span class="chip t-culture">תרבות יפנית</span>בצהריים פסטיבל העידנים: תהלוכה של כ-2,000 איש בתלבושות מכל תקופות ההיסטוריה של יפן, מארמון הקיסר למקדש הייאן. המזוודות נשלחות מהבוקר ישר לנריטה.</li>
-              <li data-tags="food tahel" class="tahel"><span class="tahel-tag">הרגע של תהל</span><span class="chip t-food">אוכל ומסעדות</span>אחר הצהריים שינקנסן לטוקיו, כשעתיים וחצי. ארוחת פרידה במסעדת סושי על מסוע. גם לאהד יש שם מה לאכול: הרשתות מגישות גם צ'יפס, עוף מטוגן, אודון וקינוחים.</li>
+              <li data-tags="food tahel" class="tahel"><span class="tahel-tag">הרגע של תהל</span><span class="chip t-food">אוכל ומסעדות</span>אחר הצהריים שינקנסן לטוקיו, כשעתיים וחצי. ארוחת פרידה במסעדת סושי על מסוע. גם לאהד יש שם מה לאכול: הרשתות מגישות גם צ'יפס, נאגטס, אודון וקינוחים.</li>
             </ul>
             <p class="night">לינה: <b>טוקיו, ליד הרכבת לנריטה</b></p>
           </div>
         </li>
-        <li class="day">
+        <li class="day" id="d-23">
           <div class="date"><span class="num">23</span><span class="dow">שבת</span></div>
           <div>
             <h4>טיסה הביתה</h4>
@@ -897,7 +964,7 @@
       <dt>בוקר מאוחר</dt>
       <dd>תהל מתארגנת לכל המוקדם בעשר, אז היום המשפחתי מתחיל בסביבות 10:30. מה שקורה לפני כן, כמו פתיחת דיסני-סי והמשבצת של 10:00 ביאמאהה, הוא של אהד ואחד ההורים. ביפן זה מסתדר טוב: רוב החנויות והקניונים נפתחים בין 10:00 ל-11:00, והרבה מקומות פתוחים עד מאוחר.</dd>
       <dt>אהד והאוכל</dt>
-      <dd>יפן נוחה לבררנים יותר ממה שנדמה. שניצל: הקאטסו היפני נבנה על השניצל האירופי. טונקאטסו עשוי מחזיר, אז מבקשים צ'יקן קאטסו, מעוף. נאגטס: קאראאגה, עוף מטוגן בחתיכות, נמכר כמעט בכל מקום, כולל <bdi>Karaage-kun</bdi> בחנויות הנוחות של לוסון. פסטה: רשת המסעדות המשפחתיות סאיזריה מגישה פסטה ופיצה במחירים נמוכים מאוד. אורז לבן יש כמעט בכל ארוחה, ומקדונלד'ס ו-KFC יש בכל עיר. ליד כל ארוחה במסלול שפחות מתאימה לאהד כתבתי מה הוא יכול להזמין.</dd>
+      <dd>יפן נוחה לבררנים יותר ממה שנדמה. שניצל: הקאטסו היפני נבנה על השניצל האירופי. טונקאטסו עשוי מחזיר, אז מבקשים צ'יקן קאטסו, מעוף. נאגטס: קאראאגה, הנאגטס היפניים, נמכרים כמעט בכל מקום, כולל <bdi>Karaage-kun</bdi> בחנויות הנוחות של לוסון. פסטה: רשת המסעדות המשפחתיות סאיזריה מגישה פסטה ופיצה במחירים נמוכים מאוד. אורז לבן יש כמעט בכל ארוחה, ומקדונלד'ס ו-KFC יש בכל עיר. ליד כל ארוחה במסלול שפחות מתאימה לאהד כתבתי מה הוא יכול להזמין.</dd>
       <dt>גלידה</dt>
       <dd>גלידה רכה מחלב הוקאידו נמכרת כמעט בכל מקום ביפן. הכי טובה נחשבת <bdi>Cremia</bdi>, עם 25% שמנת טרייה מהוקאידו, בגביע של עוגיית חמאה. מחפשים את השלט שלה.</dd>
       <dt>כניסה ליפן</dt>
@@ -982,6 +1049,7 @@
   </div>
 </footer>
 
+<script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
 (function () {
   "use strict";
@@ -1188,5 +1256,82 @@
   });
 })();
 </script>
+<script>
+(function () {
+  var DATA = {"legs": [{"name": "טוקיו והסביבה", "color": "#192C4D"}, {"name": "הקונה והמאמאטסו", "color": "#3A6624"}, {"name": "אוסקה", "color": "#C0331C"}, {"name": "קיוטו ונארה", "color": "#9A6A00"}], "stops": [{"id": "nrt", "name": "נמל התעופה נריטה", "lat": 35.772, "lng": 140.393, "kind": "air", "leg": 0, "when": "7 ו-23 באוקטובר", "note": "נחיתה והמראה הביתה", "days": [7, 23]}, {"id": "shinjuku", "name": "שינג'וקו, טוקיו", "lat": 35.69, "lng": 139.7, "kind": "base", "leg": 0, "when": "6 לילות, 7–12 באוקטובר", "note": "הבסיס בטוקיו. בסוף הטיול חוזרים ללילה אחד באואנו", "days": [7, 8, 9, 10, 11, 12], "num": 1, "short": "טוקיו"}, {"id": "disneysea", "name": "טוקיו דיסני-סי", "lat": 35.627, "lng": 139.885, "kind": "spot", "leg": 0, "when": "8 באוקטובר", "note": "האלווין בפארק", "days": [8]}, {"id": "shibuya", "name": "שיבויה והרג'וקו", "lat": 35.665, "lng": 139.703, "kind": "spot", "leg": 0, "when": "9 באוקטובר", "note": "נינטנדו, פוקימון, שופינג וקריוקי", "days": [9]}, {"id": "aoyama", "name": "Ginza West Aoyama Garden", "lat": 35.668, "lng": 139.716, "kind": "spot", "leg": 0, "when": "9 באוקטובר", "note": "פונדנט שוקולד חם", "days": [9]}, {"id": "tsukiji", "name": "השוק של צוקיג'י", "lat": 35.665, "lng": 139.77, "kind": "spot", "leg": 0, "when": "9 באוקטובר", "note": "סושי בשוק", "days": [9]}, {"id": "kamakura", "name": "קמקורה", "lat": 35.317, "lng": 139.536, "kind": "spot", "leg": 0, "when": "10 באוקטובר", "note": "הבודהה הגדול", "days": [10]}, {"id": "enoshima", "name": "אנושימה", "lat": 35.299, "lng": 139.48, "kind": "spot", "leg": 0, "when": "10 באוקטובר", "note": "אי וחוף", "days": [10]}, {"id": "akiba", "name": "אקיהברה", "lat": 35.698, "lng": 139.771, "kind": "spot", "leg": 0, "when": "11 באוקטובר", "note": "משחקים ואלקטרוניקה", "days": [11]}, {"id": "odaiba", "name": "אודאיבה", "lat": 35.622, "lng": 139.778, "kind": "spot", "leg": 0, "when": "11 באוקטובר", "note": "מיראיקן, Round1 וטויוטה ארנה", "days": [11]}, {"id": "teamlab", "name": "teamLab Planets", "lat": 35.649, "lng": 139.79, "kind": "spot", "leg": 0, "when": "11 באוקטובר", "note": "", "days": [11]}, {"id": "asakusa", "name": "אסקוסה", "lat": 35.715, "lng": 139.797, "kind": "spot", "leg": 0, "when": "12 באוקטובר", "note": "מקדש סנסו-ג'י", "days": [12]}, {"id": "ginza", "name": "גינזה", "lat": 35.672, "lng": 139.765, "kind": "spot", "leg": 0, "when": "12 באוקטובר", "note": "Shiseido Parlour, יאמאהה, קאבוקי ואומקאסה", "days": [12]}, {"id": "hakone", "name": "הקונה", "lat": 35.25, "lng": 139.047, "kind": "base", "leg": 1, "when": "לילה, 13 באוקטובר", "note": "ריוקאן וערב החגיגה", "days": [13], "num": 2, "dir": "bottom"}, {"id": "owakudani", "name": "אוואקודני ואגם אשי", "lat": 35.23, "lng": 139.01, "kind": "spot", "leg": 1, "when": "13 באוקטובר", "note": "רכבל, ספינה ונוף לפוג'י", "days": [13]}, {"id": "hamamatsu", "name": "המאמאטסו", "lat": 34.704, "lng": 137.735, "kind": "base", "leg": 1, "when": "לילה, 14 באוקטובר", "note": "מוזיאון כלי הנגינה", "days": [14], "num": 3}, {"id": "yamaha", "name": "יאמאהה Innovation Road", "lat": 34.734, "lng": 137.742, "kind": "spot", "leg": 1, "when": "15 באוקטובר", "note": "", "days": [15]}, {"id": "umeda", "name": "אומדה, אוסקה", "lat": 34.702, "lng": 135.496, "kind": "base", "leg": 2, "when": "4 לילות, 15–18 באוקטובר", "note": "הבסיס באוסקה", "days": [15, 16, 17, 18], "num": 4, "short": "אוסקה", "dir": "bottom"}, {"id": "namba", "name": "נמבה: דוטונבורי, קורומון ודן דן טאון", "lat": 34.667, "lng": 135.504, "kind": "spot", "leg": 2, "when": "15 ו-17 באוקטובר", "note": "אוכל ומשחקים", "days": [15, 17]}, {"id": "shinsaibashi", "name": "שינסאיבאשי ואמריקה-מורה", "lat": 34.673, "lng": 135.498, "kind": "spot", "leg": 2, "when": "16 באוקטובר", "note": "שופינג", "days": [16]}, {"id": "takarazuka", "name": "טקרזוקה", "lat": 34.806, "lng": 135.346, "kind": "spot", "leg": 2, "when": "16 באוקטובר", "note": "התיאטרון הגדול ומוזיאון טזוקה", "days": [16]}, {"id": "castle", "name": "טירת אוסקה", "lat": 34.687, "lng": 135.526, "kind": "spot", "leg": 2, "when": "17 באוקטובר", "note": "", "days": [17]}, {"id": "usj", "name": "יוניברסל סטודיוס יפן", "lat": 34.666, "lng": 135.432, "kind": "spot", "leg": 2, "when": "18 באוקטובר", "note": "Super Nintendo World", "days": [18]}, {"id": "kyoto", "name": "קיוטו", "lat": 34.985, "lng": 135.758, "kind": "base", "leg": 3, "when": "3 לילות, 19–21 באוקטובר", "note": "ליד תחנת קיוטו", "days": [19, 20, 21], "num": 5}, {"id": "inari", "name": "פושימי אינארי", "lat": 34.967, "lng": 135.773, "kind": "spot", "leg": 3, "when": "19 באוקטובר", "note": "שביל השערים האדומים", "days": [19]}, {"id": "kiyomizu", "name": "קיומיזו", "lat": 34.995, "lng": 135.785, "kind": "spot", "leg": 3, "when": "19 באוקטובר", "note": "", "days": [19]}, {"id": "nishiki", "name": "שוק נישיקי וגיון", "lat": 35.005, "lng": 135.77, "kind": "spot", "leg": 3, "when": "19 באוקטובר", "note": "", "days": [19]}, {"id": "nintendo", "name": "מוזיאון נינטנדו, אוג'י", "lat": 34.907, "lng": 135.788, "kind": "spot", "leg": 3, "when": "20 באוקטובר", "note": "", "days": [20]}, {"id": "byodoin", "name": "ביודו-אין", "lat": 34.889, "lng": 135.808, "kind": "spot", "leg": 3, "when": "20 באוקטובר", "note": "", "days": [20]}, {"id": "nara", "name": "נארה", "lat": 34.686, "lng": 135.84, "kind": "spot", "leg": 3, "when": "21 באוקטובר", "note": "הצבאים וטודאי-ג'י", "days": [21]}, {"id": "jidai", "name": "פסטיבל העידנים", "lat": 35.025, "lng": 135.762, "kind": "spot", "leg": 3, "when": "22 באוקטובר", "note": "מארמון הקיסר למקדש הייאן", "days": [22]}, {"id": "ueno", "name": "אואנו, הלילה האחרון", "lat": 35.714, "lng": 139.777, "kind": "spot", "leg": 0, "when": "22 באוקטובר", "note": "ליד הרכבת לנריטה", "days": [22]}], "month": 10, "lineColor": "#192C4D", "route": [["nrt", "shinjuku", "hakone", "hamamatsu", "umeda", "kyoto", "ueno", "nrt"]], "flights": [], "views": [["all", "כל המסלול", null], ["tokyo", "טוקיו והסביבה", [[35.25, 139.42], [35.8, 140.45]]], ["kansai", "אוסקה, קיוטו ונארה", [[34.62, 135.3], [35.06, 135.9]]]]};
+
+  var fallback = document.getElementById("map-fallback");
+  var legendEl = document.getElementById("map-legend");
+  DATA.legs.forEach(function (leg) {
+    var li = document.createElement("li");
+    li.innerHTML = '<span class="dot" style="background:' + leg.color + '"></span>' + leg.name;
+    legendEl.appendChild(li);
+  });
+  if (!window.L) { fallback.hidden = false; return; }
+
+  var map = L.map("route-map", { scrollWheelZoom: false, dragging: !L.Browser.mobile, tap: false, zoomSnap: 0.25 });
+  L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager_nolabels/{z}/{x}/{y}{r}.png", {
+    subdomains: "abcd", maxZoom: 19,
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>'
+  }).addTo(map);
+
+  var byId = {};
+  DATA.stops.forEach(function (s) { byId[s.id] = s; });
+  function ll(id) { return [byId[id].lat, byId[id].lng]; }
+
+  DATA.route.forEach(function (ids) {
+    L.polyline(ids.map(ll), { color: DATA.lineColor, weight: 3, opacity: .75 }).addTo(map);
+  });
+  DATA.flights.forEach(function (pair) {
+    L.polyline(pair.map(ll), { color: DATA.lineColor, weight: 2, opacity: .6, dashArray: "6 8" }).addTo(map);
+  });
+
+  function popupHtml(s) {
+    var links = (s.days || []).map(function (d) { return '<a href="#d-' + d + '">' + d + '.' + DATA.month + '</a>'; }).join(", ");
+    return "<b>" + s.name + "</b><br><span class=\"when\">" + s.when + "</span>" +
+      (s.note ? "<br>" + s.note : "") +
+      (links ? "<br>במסלול: " + links : "");
+  }
+
+  var all = [];
+  DATA.stops.forEach(function (s) {
+    var color = DATA.legs[s.leg].color, m;
+    if (s.kind === "base" || s.kind === "air") {
+      var label = s.kind === "air" ? "✈" : s.num;
+      m = L.marker([s.lat, s.lng], {
+        icon: L.divIcon({ className: "", html: '<div class="pin' + (s.kind === "air" ? " air" : "") + '" style="--c:' + color + '">' + label + "</div>", iconSize: [28, 28], iconAnchor: [14, 14] }),
+        zIndexOffset: s.kind === "base" ? 1000 : 500, title: s.name
+      });
+      if (s.kind === "base") {
+        var dir = s.dir || "top", off = { top: [0, -14], bottom: [0, 14], left: [-14, 0], right: [14, 0] }[dir];
+        m.bindTooltip(s.short || s.name, { permanent: true, direction: dir, offset: off, className: "map-label" + (s.always ? " always" : "") });
+      }
+      else m.bindTooltip(s.name, { direction: "top", offset: [0, -14], className: "map-hover" });
+    } else {
+      m = L.circleMarker([s.lat, s.lng], { radius: 7, color: "#fff", weight: 2, fillColor: color, fillOpacity: 1 });
+      m.bindTooltip(s.name, { direction: "top", offset: [0, -6], className: "map-hover" });
+    }
+    m.bindPopup(popupHtml(s), { maxWidth: 260 });
+    m.addTo(map);
+    all.push([s.lat, s.lng]);
+  });
+
+  var views = {};
+  DATA.views.forEach(function (v) { views[v[0]] = v[2] ? L.latLngBounds(v[2]) : L.latLngBounds(all); });
+  var box = document.getElementById("route-map");
+  function labels() { box.classList.toggle("labels-off", map.getZoom() < (DATA.labelMinZoom || 0)); }
+  map.on("zoomend", labels);
+  function show(key) { var pl = DATA.padLeft || 24; map.fitBounds(views[key], { paddingTopLeft: [pl, 24], paddingBottomRight: [DATA.padRight || 24, 24] }); labels(); }
+  show(DATA.views[0][0]);
+  var btns = Array.prototype.slice.call(document.querySelectorAll("[data-view]"));
+  btns.forEach(function (b) {
+    b.addEventListener("click", function () {
+      show(b.getAttribute("data-view"));
+      btns.forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+    });
+  });
+})();
+</script>
+
 </body>
 </html>
